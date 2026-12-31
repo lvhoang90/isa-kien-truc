@@ -1,0 +1,6 @@
+# Thêm phần phối cảnh 3D. bpy đòi đúng phiên bản Python (bản này đã thử với Python 3.13).
+# Không cài được bpy thì cài phần mềm Blender và chạy: blender -b -P <tệp.py> -- <tham số>
+-r requirements.txt
+bpy==5.3.1
+OpenEXR==3.5.5
+ifcopenshell==0.9.0.post1

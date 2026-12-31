@@ -1,1 +1,82 @@
-# isa-kien-truc
+# ISA Kiến Trúc 4.0
+
+**Bộ kỹ năng miễn phí cho Claude và Gemini:** từ số liệu lô đất đến bản vẽ A1, mặt bằng màu, phối cảnh 3D, bảng khối lượng và IFC. Có sẵn 30 công trình tiêu biểu Việt Nam.
+
+Tác giả: **Lương Việt Hoàng, Viện ISA**. Giấy phép [CC BY 4.0](LICENSE.txt): dùng, chia sẻ, sửa đổi thoải mái, chỉ cần ghi nguồn "Lương Việt Hoàng, Viện ISA".
+
+![Năm tòa tháp, mỗi tháp một câu chuyện](anh_mau/nam-toa-thap.jpg)
+
+*Ảnh dựng bằng Blender để minh họa, không phải ảnh chụp. Dữ liệu bản đồ: © OpenStreetMap contributors (ODbL).*
+
+## Tải về
+| Bản | Cách tải | Dùng khi |
+|---|---|---|
+| **Bản gọn** (21 MB) | [tai-ve/isa-kien-truc_v4.0_ban-gon.zip](tai-ve/isa-kien-truc_v4.0_ban-gon.zip), bấm nút tải ở góc phải | Cài trên Claude hoặc Gemini bản web |
+| **Bản đủ** | Nút xanh **Code**, chọn **Download ZIP** | Dựng 3D có đủ 52 nhân vật và sáu kiểu trời |
+
+Bản đủ giải nén ra thư mục `isa-kien-truc-main`; đổi tên thành `isa-kien-truc` trước khi cài.
+
+## English
+ISA Kiến Trúc is a free skill for Claude and Gemini. It turns plot data into A1 permit-style drawings (PDF, DXF), coloured floor plans, Blender renderings, quantity tables and IFC. It ships with 30 Vietnamese landmarks placed on OpenStreetMap data, 46 Vietnamese plant species, 52 3D characters and scenes for real estate, factories, construction, bridges and banking. The documentation is in Vietnamese. By Luong Viet Hoang, ISA Institute, under CC BY 4.0. Landmarks are illustrative rebuilds, not surveyed models. The airlines are fictional.
+
+## Làm được gì
+- Bản vẽ sơ bộ khổ A1 (PDF, DXF), có khung tên, kích thước, bảng diện tích.
+- Mặt bằng tô màu có nội thất.
+- Phối cảnh 3D dựng bằng Blender từ đúng mô hình đó.
+- Cảnh quan, cổng trường, bảng LED, sân thể thao, nội thất phòng học, văn phòng, thư viện, cà phê, phòng lưu trú, vệ sinh.
+- Mười một cảnh cho năm nhóm ngành: bất động sản, công nghiệp, xây dựng, cầu đường, tài chính - ngân hàng. Thêm bếp nhà hàng.
+- Soát mặt bằng DXF: đồ chồng nhau, cửa vướng, lối hẹp, thiết bị nằm ngoài chụp hút.
+- Từ cùng mô hình xuất bảng khối lượng (CSV), IFC cho phần mềm BIM, GLB và trang xem 3D.
+- Đọc bảng của bạn: bảng lô đất thành sa bàn, bảng số liệu thành biểu đồ khối.
+- 52 nhân vật 3D: học sinh sơ mi trắng, áo dài, thầy cô, người chơi thể thao, đầu bếp, công nhân, kỹ sư, khách đi đường, đoàn bay ba hãng; có mã để tạo thêm và đổi đồng phục.
+- 30 công trình tiêu biểu Việt Nam đặt đúng phố xá, sông hồ theo bản đồ mở OpenStreetMap: năm tòa tháp cao (mỗi tháp một câu chuyện, tối lên đèn thấy người bên trong), Nhà thờ Đức Bà, Bưu điện, Nhà hát Thành phố, Bến Nhà Rồng, chợ Bến Thành, Dinh Độc Lập, Lăng Bác, Khuê Văn Các, Chùa Một Cột, Ngọ Môn, Chùa Cầu, Tháp Bà, ga Đà Lạt, cầu Rồng, cầu Long Biên, ga T3, sân bay Long Thành... Bảng số liệu, chất liệu, nguồn: `references/bieu-tuong.md`.
+- Sáu kiểu trời ngày, đêm, mưa từ ảnh trời thật.
+- 46 loài cây, hoa Việt Nam: phượng, bằng lăng, si, mai vàng, đào, sen hồng, dừa, tre và cây ăn trái.
+- Ví dụ cao tầng Lotus Twin Tower: tháp cong, mành LED, kính, nội thất, người, logo (thư mục `vi_du/`).
+- Bảng căn cứ pháp luật Việt Nam về xây mới và cải tạo (tra tháng 12/2026).
+
+## Cài
+| Nơi dùng | Cách cài |
+|---|---|
+| Claude (web, máy tính) | Mở phần Skills trong cài đặt, bật chạy mã, tải nguyên tệp .zip lên |
+| Claude Code | Giải nén, chép thư mục vào `~/.claude/skills/` |
+| Gemini (web, máy Mac) | Mở trang Skills, tải nguyên tệp .zip lên |
+| Gemini CLI | Giải nén, chép thư mục vào `~/.gemini/skills/`, bật Agent Skills trong cài đặt |
+
+Đã cài bản cũ tên `ban-ve-quy-hoach-xin-phep` thì gỡ bản đó trước, kẻo hai bản chạy chồng nhau.
+
+Tên mục có thể đổi theo phiên bản ứng dụng. Muốn chạy đủ, kể cả 3D, thì dùng Claude Code hoặc Gemini CLI trên máy có Python và Blender. Bản web có thể chỉ tư vấn, lập số liệu và bảng kiểm.
+
+Bản web báo tệp quá lớn thì dùng bản gọn (khoảng 21 MB): không kèm người và xe quanh công trình tiêu biểu, chỉ có trời trưa và trời hoàng hôn, các phần khác vẫn chạy. Bản đủ khoảng 110 MB.
+
+## Kiểm sau khi cài
+```
+pip install -r requirements.txt
+python kiem_goi.py
+```
+Ra "KẾT LUẬN: GÓI CHẠY TỐT" là dùng được. Làm 3D thì cài `requirements-3d.txt` và chạy `python kiem_goi.py --3d`.
+
+## Câu lệnh để thử
+- "Soát giúp mặt bằng DXF này, chỗ nào vướng thì đánh số cho tôi."
+- "Dựng nhà xưởng 40 x 20 m, xuất bảng khối lượng và IFC."
+- "Vẽ công trường 8 tầng ở ngày 60, 150 và 300."
+- "Từ bảng lô đất này, dựng sa bàn tô màu theo tình trạng bán."
+- "Dùng kỹ năng ISA Kiến Trúc, chạy ví dụ mẫu cho tôi xem."
+- "Tôi có lô đất 10 x 20 m, vẽ mặt bằng màu nhà 2 tầng và phối cảnh."
+- "Dựng sân trường có hồ phun, bồn hoa và học sinh mặc áo dài."
+- "Dựng nội thất phòng học 6 x 8 m, bàn ghép nhóm, có màn hình tương tác."
+- "Kiểm giúp hồ sơ xin phép cải tạo này còn thiếu gì."
+
+## Lưu ý
+Kết quả là hồ sơ sơ bộ để duyệt phương án. Tiết diện cột, dầm, cầu trong cảnh mẫu là kích thước minh họa, chưa tính kết cấu. Hồ sơ nộp cơ quan nhà nước phải do đơn vị đủ điều kiện hành nghề lập và ký. Kiểm lại hiệu lực văn bản pháp luật tại ngày sử dụng.
+
+## Hãng bay giả định
+ISA Airlines, AndrewH Airways và FastMarcom Air là ba hãng **giả định**, dùng để minh họa cảnh sân bay. Chưa tra trùng nhãn hiệu. Ảnh phi hành đoàn trong bảng nhận diện do AI tạo, không theo người thật nào. Bảng đầy đủ nằm trong thư mục `thuong_hieu/`.
+
+| ISA Airlines | AndrewH Airways | FastMarcom Air |
+|---|---|---|
+| ![ISA Airlines](thuong_hieu/isa-airlines.jpg) | ![AndrewH Airways](thuong_hieu/andrewh-airways.jpg) | ![FastMarcom Air](thuong_hieu/fastmarcom-air.jpg) |
+
+Tiếp viên 3D có sẵn trong bộ công cụ:
+
+![Tiếp viên 3D của ba hãng giả định](anh_mau/doan-bay-3d.jpg)

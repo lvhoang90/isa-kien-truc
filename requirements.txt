@@ -1,0 +1,9 @@
+# Bản vẽ A1, mặt bằng màu, hậu kỳ. Phiên bản đã thử trên Linux, Python 3.13.
+ezdxf==1.4.5
+shapely==2.2.0
+reportlab==5.0.1
+pymupdf==2.2
+numpy==2.5.3
+pillow==13.0.0
+scipy==1.18.1
+opencv-python-headless==5.1.0.95
