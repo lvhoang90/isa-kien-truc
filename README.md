@@ -1,6 +1,6 @@
-# ISA Kiến Trúc 4.0
+# ISA Kiến Trúc 4.1
 
-**Bộ kỹ năng miễn phí cho Claude và Gemini:** từ số liệu lô đất đến bản vẽ A1, mặt bằng màu, phối cảnh 3D, bảng khối lượng và IFC. Có sẵn 30 công trình tiêu biểu Việt Nam.
+**Bộ kỹ năng miễn phí cho Claude và Gemini:** từ số liệu lô đất đến bản vẽ A1, mặt bằng màu, phối cảnh 3D, bảng khối lượng và IFC; tự soát một phần yêu cầu PCCC, vẽ sơ đồ thoát nạn. Có sẵn 30 công trình tiêu biểu Việt Nam.
 
 Tác giả: **Lương Việt Hoàng, Viện ISA**. Giấy phép [CC BY 4.0](LICENSE.txt): dùng, chia sẻ, sửa đổi thoải mái, chỉ cần ghi nguồn "Lương Việt Hoàng, Viện ISA".
 
@@ -11,13 +11,13 @@ Tác giả: **Lương Việt Hoàng, Viện ISA**. Giấy phép [CC BY 4.0](LICE
 ## Tải về
 | Bản | Cách tải | Dùng khi |
 |---|---|---|
-| **Bản gọn** (21 MB) | [tai-ve/isa-kien-truc_v4.0_ban-gon.zip](tai-ve/isa-kien-truc_v4.0_ban-gon.zip), bấm nút tải ở góc phải | Cài trên Claude hoặc Gemini bản web |
+| **Bản gọn** (21 MB) | [tai-ve/isa-kien-truc_v4.1_ban-gon.zip](tai-ve/isa-kien-truc_v4.1_ban-gon.zip), bấm nút tải ở góc phải | Cài trên Claude hoặc Gemini bản web |
 | **Bản đủ** | Nút xanh **Code**, chọn **Download ZIP** | Dựng 3D có đủ 52 nhân vật và sáu kiểu trời |
 
 Bản đủ giải nén ra thư mục `isa-kien-truc-main`; đổi tên thành `isa-kien-truc` trước khi cài.
 
 ## English
-ISA Kiến Trúc is a free skill for Claude and Gemini. It turns plot data into A1 permit-style drawings (PDF, DXF), coloured floor plans, Blender renderings, quantity tables and IFC. It ships with 30 Vietnamese landmarks placed on OpenStreetMap data, 46 Vietnamese plant species, 52 3D characters and scenes for real estate, factories, construction, bridges and banking. The documentation is in Vietnamese. By Luong Viet Hoang, ISA Institute, under CC BY 4.0. Landmarks are illustrative rebuilds, not surveyed models. The airlines are fictional.
+ISA Kiến Trúc is a free skill for Claude and Gemini. It turns plot data into A1 permit-style drawings (PDF, DXF), coloured floor plans, Blender renderings, quantity tables and IFC. Version 4.1 adds a partial self-check against Vietnamese fire-safety codes, evacuation plans and an as-built document tracker; it does not replace official appraisal. It ships with 30 Vietnamese landmarks placed on OpenStreetMap data, 46 Vietnamese plant species, 52 3D characters and scenes for real estate, factories, construction, bridges and banking. The documentation is in Vietnamese. By Luong Viet Hoang, ISA Institute, under CC BY 4.0. Landmarks are illustrative rebuilds, not surveyed models. The airlines are fictional.
 
 ## Làm được gì
 - Bản vẽ sơ bộ khổ A1 (PDF, DXF), có khung tên, kích thước, bảng diện tích.
@@ -26,6 +26,7 @@ ISA Kiến Trúc is a free skill for Claude and Gemini. It turns plot data into 
 - Cảnh quan, cổng trường, bảng LED, sân thể thao, nội thất phòng học, văn phòng, thư viện, cà phê, phòng lưu trú, vệ sinh.
 - Mười một cảnh cho năm nhóm ngành: bất động sản, công nghiệp, xây dựng, cầu đường, tài chính - ngân hàng. Thêm bếp nhà hàng.
 - Soát mặt bằng DXF: đồ chồng nhau, cửa vướng, lối hẹp, thiết bị nằm ngoài chụp hút.
+- Tự soát một số yêu cầu PCCC, vẽ sơ đồ thoát nạn từng tầng, đặt khung dấu bản vẽ hoàn công, lập bảng theo dõi 59 mục hồ sơ. Phần này giúp chuẩn bị, không thay thẩm định, nghiệm thu và chữ ký của đơn vị đủ điều kiện.
 - Từ cùng mô hình xuất bảng khối lượng (CSV), IFC cho phần mềm BIM, GLB và trang xem 3D.
 - Đọc bảng của bạn: bảng lô đất thành sa bàn, bảng số liệu thành biểu đồ khối.
 - 52 nhân vật 3D: học sinh sơ mi trắng, áo dài, thầy cô, người chơi thể thao, đầu bếp, công nhân, kỹ sư, khách đi đường, đoàn bay ba hãng; có mã để tạo thêm và đổi đồng phục.
@@ -47,7 +48,7 @@ ISA Kiến Trúc is a free skill for Claude and Gemini. It turns plot data into 
 
 Tên mục có thể đổi theo phiên bản ứng dụng. Muốn chạy đủ, kể cả 3D, thì dùng Claude Code hoặc Gemini CLI trên máy có Python và Blender. Bản web có thể chỉ tư vấn, lập số liệu và bảng kiểm.
 
-Bản web báo tệp quá lớn thì dùng bản gọn (khoảng 21 MB): không kèm người và xe quanh công trình tiêu biểu, chỉ có trời trưa và trời hoàng hôn, các phần khác vẫn chạy. Bản đủ khoảng 110 MB.
+Có hai tệp: bản đủ (khoảng 138 MB) và bản gọn (khoảng 21 MB). Trang web báo tệp quá lớn thì tải bản gọn; bản này không kèm người và xe quanh công trình tiêu biểu, chỉ có trời trưa và trời hoàng hôn, các phần khác vẫn chạy.
 
 ## Kiểm sau khi cài
 ```
@@ -58,6 +59,8 @@ Ra "KẾT LUẬN: GÓI CHẠY TỐT" là dùng được. Làm 3D thì cài `requ
 
 ## Câu lệnh để thử
 - "Soát giúp mặt bằng DXF này, chỗ nào vướng thì đánh số cho tôi."
+- "Tự soát PCCC tòa nhà này và vẽ sơ đồ thoát nạn từng tầng." (kết quả để chuẩn bị, không thay thẩm định)
+- "Lập bảng theo dõi hồ sơ nghiệm thu, hoàn công cho công trình của tôi."
 - "Dựng nhà xưởng 40 x 20 m, xuất bảng khối lượng và IFC."
 - "Vẽ công trường 8 tầng ở ngày 60, 150 và 300."
 - "Từ bảng lô đất này, dựng sa bàn tô màu theo tình trạng bán."
@@ -69,6 +72,11 @@ Ra "KẾT LUẬN: GÓI CHẠY TỐT" là dùng được. Làm 3D thì cài `requ
 
 ## Lưu ý
 Kết quả là hồ sơ sơ bộ để duyệt phương án. Tiết diện cột, dầm, cầu trong cảnh mẫu là kích thước minh họa, chưa tính kết cấu. Hồ sơ nộp cơ quan nhà nước phải do đơn vị đủ điều kiện hành nghề lập và ký. Kiểm lại hiệu lực văn bản pháp luật tại ngày sử dụng.
+
+## Mắt Gió: văn phòng 9 tầng thử thách mô hình
+![Mắt Gió](anh_mau/mat-gio.jpg)
+
+*Lô đất và chỉ tiêu quy hoạch là giả định. Ảnh dựng bằng Blender. Số liệu mẫu nằm trong `vi_du/du_lieu_mau/`, quy trình trong `references/khoi-tu-do.md`.*
 
 ## Hãng bay giả định
 ISA Airlines, AndrewH Airways và FastMarcom Air là ba hãng **giả định**, dùng để minh họa cảnh sân bay. Chưa tra trùng nhãn hiệu. Ảnh phi hành đoàn trong bảng nhận diện do AI tạo, không theo người thật nào. Bảng đầy đủ nằm trong thư mục `thuong_hieu/`.

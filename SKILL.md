@@ -1,10 +1,10 @@
 ---
 name: isa-kien-truc
-description: Vẽ hồ sơ xin phép, soát mặt bằng DXF, dựng 3D Blender, xuất khối lượng, IFC. Dùng cho kiến trúc, nội thất, bếp, bất động sản, xây dựng, nhà xưởng, cầu đường, ngân hàng ở Việt Nam.
+description: Vẽ hồ sơ xin phép, soát mặt bằng DXF, tự soát PCCC, sơ đồ thoát nạn, hồ sơ hoàn công, dựng 3D Blender, khối lượng, IFC. Dùng cho kiến trúc, nội thất, bếp, bất động sản, xây dựng, nhà xưởng, cầu đường, ngân hàng ở Việt Nam.
 license: CC-BY-4.0, xem LICENSE.txt
 metadata:
   author: Lương Việt Hoàng, Viện ISA
-  version: "4.0"
+  version: "4.1"
 ---
 
 # ISA Kiến Trúc: từ số liệu đến bản vẽ và phối cảnh
@@ -19,6 +19,8 @@ Mọi ảnh kiến trúc, công trình phải có cảm xúc, chất riêng, "c�
 |---|---|
 | Hồ sơ xin phép, cải tạo, tổng mặt bằng (A1, PDF, DXF) | Các bước bên dưới, `scripts/engine.py`, `scripts/vi_du.py` |
 | Kiểm hồ sơ, tra quy định | `references/phap-ly.md`, bước 7 |
+| Thiết kế nhà hình tự do, khối khó | `references/khoi-tu-do.md` |
+| Tự soát một phần yêu cầu PCCC, sơ đồ thoát nạn, danh mục hồ sơ nghiệm thu và hoàn công (không thay thẩm định) | `references/pccc-hoan-cong.md`, `scripts/pccc.py`, `scripts/thoat_nan.py`, `scripts/ho_so_hoan_cong.py` |
 | Soát mặt bằng CAD: đồ chồng nhau, cửa vướng, lối hẹp, ngoài vùng chụp hút | `scripts/soat_dxf.py`, mục "Soát mặt bằng" |
 | Mặt bằng màu, phối cảnh ban ngày nhà thấp tầng | `scripts/mat_bang_mau.py`, `scripts/phoi_canh.py`, `scripts/hau_ky.py` |
 | Sân vườn, cổng, bảng tên, nội thất từng phòng, có người trong ảnh | `references/dung-canh-3d.md`, `scripts_3d/`, `nguoi3d/` |
@@ -129,7 +131,7 @@ Mẫu đầy đủ: `vi_du/lotus-twin-tower/`, đọc `DOC-TRUOC.md` ở đó tr
 - Không ghi "đã duyệt" khi không có văn bản duyệt. Ghi "phương án ngày ...".
 - Vẽ đúng kích thước mới lộ lỗi: thiếu chỗ cho thang và vệ sinh, cổng nằm ngoài ranh, hai nhà quá sát nhau. Đối chiếu phối cảnh với ranh đất trước khi vẽ chi tiết.
 - Thẩm quyền cấp phép tính theo công trình cấp cao nhất của cả dự án, không theo riêng nhà đang xin.
-- Ngưỡng thẩm định PCCC tính cả tổ hợp công trình, cộng sàn các nhà lại.
+- Ngưỡng thẩm định PCCC tính theo tổng sàn của nhà lớn nhất trong dự án; nhà dùng chung hệ thống báo cháy, chữa cháy với nhà đó vẫn phải thẩm định phần hệ thống.
 - Mẫu bản vẽ của đơn vị khác: học bố cục, không chép tên, logo, chữ ký.
 - Kết cấu, móng, bể tự hoại chưa tính toán thì ghi "giả định, chờ khảo sát".
 - Phòng chữ L phải khai đủ cả hai phần, nếu không bảng diện tích thiếu. `mo_hinh.py` bắt được lỗi này.

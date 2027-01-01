@@ -14,7 +14,7 @@ Cảnh "Trường Mẫu" là công trình giả định.
 
 Dữ liệu bản đồ trong du_lieu/thap_viet_osm.json và du_lieu/bieu_tuong_osm.json trích từ OpenStreetMap, (c) những người đóng góp OpenStreetMap, theo giấy phép
 Open Database License 1.0 (ODbL), không thuộc CC BY 4.0 của gói. Ảnh dựng từ dữ liệu này ghi thêm dòng
-"Dữ liệu bản đồ: (c) OpenStreetMap contributors". Ba mươi công trình tiêu biểu dựng lại để minh họa, không có bảo chứng
+"Dữ liệu bản đồ: © OpenStreetMap contributors". Ba mươi công trình tiêu biểu dựng lại để minh họa, không có bảo chứng
 của chủ đầu tư, đơn vị quản lý hay đơn vị thiết kế.
 
 Ảnh bầu trời trong troi/ lấy từ Poly Haven, giấy phép CC0. Trị số vật liệu tham khảo PhysicallyBased, giấy phép CC0.

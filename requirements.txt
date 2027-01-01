@@ -7,3 +7,4 @@ numpy==2.5.3
 pillow==13.0.0
 scipy==1.18.1
 opencv-python-headless==5.1.0.95
+openpyxl==3.1.5
