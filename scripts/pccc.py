@@ -164,24 +164,24 @@ def xuat(D, R, ra):
     os.makedirs(ra, exist_ok=True); K = tong_ket(R); c = ['muc', 'noi_dung', 'yeu_cau', 'thuc_te', 'ket_qua', 'can_cu']; dau = ['Nhóm', 'Nội dung', 'Yêu cầu', 'Số liệu của nhà', 'Kết quả', 'Căn cứ']
     with open(ra + '/soat-pccc.csv', 'w', encoding='utf-8-sig', newline='') as f: w = csv.writer(f); w.writerow(dau); w.writerows([r[k] for k in c] for r in R)
     json.dump(dict(ten=D['ten'], tong_ket=K, dong=R), open(ra + '/soat-pccc.json', 'w', encoding='utf8'), ensure_ascii=False, indent=1)
-    cw = [34, 62, 92, 66, 30, 96]; S = []; h = 2.0; i = 0
+    cw = [34, 62, 92, 66, 30, 96]; S = []; h = 2.0; i = 0; BQ = 'Lập bằng bộ kỹ năng ISA Kiến Trúc, Lương Việt Hoàng, Viện ISA (CC BY 4.0).'
     while i < len(R):
-        s = Sheet('PC-%02d' % (len(S) + 1), 'Soát PCCC', 420, 297); s.L = (20, 10, 410, 287); p = s.paper; p.rect(20, 10, 410, 287, 'KHUNG-TEN'); y = 279
+        s = Sheet('PC-%02d' % (len(S) + 1), 'Soát PCCC', 420, 297); s.L = (20, 10, 410, 287); p = s.paper; s.khung_giay(); y = 279
         if not S:
             p.text(25, y, 'BẢNG TỰ SOÁT MỘT SỐ YÊU CẦU PHÒNG CHÁY CHỮA CHÁY', 4.2, a='l', f='B'); p.text(25, y - 9, D['ten'], 3, a='l'); p.text(25, y - 17, f'Đạt {K[DAT]}.  Không đạt {K[HONG]}.  Cần xét {K[XET]}.  Thiếu số liệu {K[THIEU]}.  Không áp dụng {K[NGOAI]}.', 3, a='l', f='B')
             y = s.para(25, y - 23, 378, '"Đạt" nghĩa là số liệu người lập tự khai khớp yêu cầu ở dòng đó, không phải kết quả thẩm định. Bảng không thay văn bản thẩm định, biên bản nghiệm thu hay chữ ký của tổ chức, cá nhân đủ điều kiện hành nghề. Mở lại văn bản gốc và kiểm hiệu lực tại ngày làm. ' + CHUA_SOAT, 2.2, f='I') - 3
         d = [dau]; k0 = i; con = y - 20
         while i < len(R):
             r = R[i]; H = max(len(wrap(r[k], h, cw[j] - 2.4, 'R')) for j, k in enumerate(c)) * h * 1.65 + 1.5
-            if con - H < 12: break
+            if con - H < 79: break
             con -= H; d.append([r[k] if k != 'ket_qua' else ' ' for k in c]); i += 1
         y1 = s.table(25, y, cw, d, h=h); yy = y - (h * 1.65 + 1.5)
         for r in R[k0:i]:
             H = max(len(wrap(r[k], h, cw[j] - 2.4, 'R')) for j, k in enumerate(c)) * h * 1.65 + 1.5; p.text(25 + sum(cw[:4]) + cw[4] / 2, yy - H / 2, r['ket_qua'], 2.0, f='B', col=MAU[r['ket_qua']]); yy -= H
         S.append(s)
-    for n, s in enumerate(S): s.paper.text(405, 13.2, f'{n + 1}/{len(S)}', 2, a='r'); s.paper.text(25, 13.2, 'Lập bằng bộ kỹ năng ISA Kiến Trúc, Lương Việt Hoàng, Viện ISA (CC BY 4.0)', 1.9, a='l'); s.paper.text(215, 13.2, 'Không phải kết quả thẩm định. Chỉ kiểm một phần quy chuẩn.', 2, f='B')
+    for n, s in enumerate(S): s.khung_ten('PCCC', f'{n + 1}/{len(S)}', '-', 'TỰ SOÁT, KHÔNG DÙNG ĐỂ TRÌNH', D['ten'], 'BẢNG TỰ SOÁT MỘT SỐ YÊU CẦU PCCC', **(D.get('khung_ten') or {})); s.para(25, 34, 200, ['Không phải kết quả thẩm định. Chỉ kiểm một phần quy chuẩn.', BQ], 2, f='I')
     e = [q for s in S for q in s.check()]; to_pdf(S, ra + '/soat-pccc.pdf', 'Bảng tự soát PCCC - ' + D['ten']); return K, e
 if __name__ == '__main__':
     D = json.load(open(sys.argv[1], encoding='utf8')); R = soat(D); K, e = xuat(D, R, sys.argv[2] if len(sys.argv) > 2 else 'ra_pccc')
     for r in R: r['ket_qua'] in (HONG, XET, THIEU) and print(f"{r['ket_qua']:14}{r['noi_dung']}: {r['thuc_te']} / cần {r['yeu_cau']} [{r['can_cu']}]")
-    print('TỔNG:', ', '.join(f'{k} {v}' for k, v in K.items())); print('xung đột chữ:', len(e), e[:3]); print('ĐÃ XUẤT BẢNG SOÁT. ' + CHUA_SOAT)
+    print('TỔNG:', ', '.join(f'{k} {v}' for k, v in K.items())); print('xung đột chữ:', len(e), e[:3]); print('ĐÃ XUẤT BẢNG SOÁT. ' + CHUA_SOAT); e and sys.exit(2)

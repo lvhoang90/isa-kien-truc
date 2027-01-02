@@ -18,6 +18,17 @@ def _font():
     raise SystemExit('Không thấy Times New Roman hoặc Liberation Serif: sửa hàm _font() trong engine.py')
 for n, f in zip(('R', 'B', 'I', 'BI'), _font()): pdfmetrics.registerFont(TTFont(n, f))
 # Khung tên: sửa ở tệp dự án (engine.DU_AN['ten'] = ...), không sửa ở đây
+# Khổ giấy dãy ISO A (TCVN 7285:2003); khổ chữ: không dưới 2 mm, tối đa 4 khổ trên một tờ; tỷ lệ thông thường 1:50, 1:100, 1:200, 1:500, 1:1000. Xem references/quy-cach-ban-ve.md
+KHO = {'A4': (297, 210), 'A3': (420, 297), 'A2': (594, 420), 'A1': (841, 594), 'A0': (1189, 841)}; KHO_CHU = (2, 2.5, 3.5, 5)
+def co(h): return 2 if h < 2.3 else 2.5 if h < 3.1 else 3.5 if h < 4.3 else 5
+def chon_kho(w, h, uu=((50, 'A3'), (100, 'A3'), (100, 'A2'), (100, 'A1'), (200, 'A2'), (200, 'A1'), (500, 'A2'), (500, 'A1'), (1000, 'A1')), le=(0, 0)):
+    """w, h: bề rộng, bề sâu hình thật, mm. Trả về (tên khổ, tỷ lệ) nhỏ nhất còn vừa phần bên trái khung tên."""
+    for S, k in uu:
+        if w / S + le[0] <= KHO[k][0] - 224 and h / S + le[1] <= KHO[k][1] - 50: return k, S
+    raise SystemExit('Hình quá lớn so với khổ A1, tỷ lệ 1:1000: tách bản vẽ.')
+TRONG = '........................'
+# Các ô khung tên: để trống thì in chỗ chờ. Chữ ký bắt buộc theo Điều 18 khoản 2 Nghị định 217/2026/NĐ-CP
+KHUNG_TEN = {'don_vi': '(đơn vị thiết kế đủ điều kiện năng lực điền)', 'chu_dau_tu': TRONG, 'cong_trinh': '', 'dia_diem': '', 'giai_doan': '', 'ngay': '', 'sua_doi': '0', 'dai_dien': '', 'chu_nhiem': '', 'chu_tri': '', 'thiet_ke': '', 'kiem_tra': '', 've': '', 'nha_thau': '', 'lap_hoan_cong': '', 'chi_huy_phu': '', 'chi_huy': '', 'giam_sat': ''}
 DU_AN = {'canh_bao': 'HỒ SƠ SƠ BỘ - CHƯA ĐỦ ĐIỀU KIỆN NỘP XIN PHÉP', 'ten': 'DỰ ÁN: (điền tên dự án)\n(điền địa điểm)', 'ngay': '(điền ngày)'}
 CAP = 0.655; MM = 72 / 25.4
 D = {'': None, 'dut': [1.6, 1.0], 'truc': [6, 1.2, 1, 1.2], 'ranh': [7, 1.2, 1, 1.2, 1, 1.2], 'cham': [.5, .9]}
@@ -33,7 +44,7 @@ LAY = {
  'MAT-CAT': (7, .3, 'dut', 0), 'TO-NEN': (9, 0, '', .85)}
 
 
-def sw(s, h, f='R'): return pdfmetrics.stringWidth(s, f, 1) * h / CAP
+def sw(s, h, f='R'): return pdfmetrics.stringWidth(s, f, 1) * co(h) / CAP
 def wrap(s, h, w, f='R'):
     out = []
     for para in s.split('\n'):
@@ -50,7 +61,7 @@ class View:
     def __init__(s, sh, S, px, py, mx=0, my=0, name='', clip=None):
         s.sh, s.S, s.px, s.py, s.mx, s.my, s.name, s.clip = sh, S, px, py, mx, my, name, clip
         sh.views.append(s); s.id = len(sh.views)
-        s.cb = None
+        s.cb = None; s.ph = 1
         if clip: s.cb = box(mx, my, mx + clip[0] * S, my + clip[1] * S)
     def P(s, p): return (s.px + (p[0] - s.mx) / s.S, s.py + (p[1] - s.my) / s.S)
     def line(s, pts, lay='NET-THAY', closed=False, **k):
@@ -88,12 +99,12 @@ class View:
     def circ(s, x, y, r, lay='NET-THAY', a0=0, a1=360, n=None, **k):
         n = n or max(8, int(abs(a1 - a0) / 10))
         s.line([(x + r * math.cos(math.radians(a0 + (a1 - a0) * i / n)), y + r * math.sin(math.radians(a0 + (a1 - a0) * i / n))) for i in range(n + 1)], lay, **k)
-    def text(s, x, y, t, h=2.0, ang=0, a='c', f='R', lay='CHU', mask=False, dx=0, dy=0, col=None, va='m'):
+    def text(s, x, y, t, h=2.0, ang=0, a='c', f='R', lay='CHU', mask=False, dx=0, dy=0, col=None, va='m', vien=0):
         """dx, dy là mm giấy"""
         if not str(t).strip(): return
-        s.sh.add('text', s, x=x, y=y, t=t, h=h, ang=ang, a=a, f=f, lay=lay, mask=mask, dx=dx, dy=dy, col=col, va=va)
+        s.sh.add('text', s, x=x, y=y, t=t, h=h * s.ph, ang=ang, a=a, f=f, lay=lay, mask=mask, dx=dx, dy=dy, col=col, va=va, vien=vien)
     def mtext(s, x, y, ts, h=2.0, **k):
-        ls = ts.split('\n') if isinstance(ts, str) else ts; p = h * 1.75; ang = math.radians(k.get('ang', 0)); dy0 = k.pop('dy', 0); dx0 = k.pop('dx', 0)
+        ls = ts.split('\n') if isinstance(ts, str) else ts; p = max(h * 1.75, co(h * s.ph) * 1.6); ang = math.radians(k.get('ang', 0)); dy0 = k.pop('dy', 0); dx0 = k.pop('dx', 0)
         for i, t in enumerate(ls):
             o = (len(ls) - 1) / 2 * p - i * p
             s.text(x, y, t, h, dx=dx0 - o * math.sin(ang), dy=dy0 + o * math.cos(ang), **k)
@@ -138,7 +149,9 @@ class Sheet:
     def __init__(s, code, name, W=841, H=594, setname='', scale=''):
         s.code, s.name, s.W, s.H, s.setname, s.scale = code, name, W, H, setname, scale; s.no = ''; s.pr = []; s.views = []; s.fs = 1; s.tw = None; s.ylow = []; s.L = (20, 10, W - 10, H - 10)
         s.paper = View(s, 1, 0, 0, name='giay'); s.paper.id = 0
-    def add(s, typ, view, **k): s.pr.append((typ, view, k))
+    def add(s, typ, view, **k):
+        if typ in ('text', 'dim'): k['h'] = co(k['h'])
+        s.pr.append((typ, view, k))
     def view(s, S, px, py, mx=0, my=0, name='', clip=None): return View(s, S, px, py, mx, my, name, clip)
     # ---- khung, bảng, ghi chú (giấy)
     def para(s, x, y, w, t, h=2.0, f='R', lead=1.75, head=None, hh=2.6):
@@ -164,34 +177,48 @@ class Sheet:
                 xx = X[i] + pad if A == 'l' else (X[i + 1] - pad if A == 'r' else (X[i] + X[i + 1]) / 2)
                 y0 = y - rh / 2 + (len(c) - 1) / 2 * h * 1.65
                 for j, l in enumerate(c): p.text(xx, y0 - j * h * 1.65, l, h, a=A, f=b)
-            y -= rh; ys.append(y); p.line([(x, y), (X[-1], y)], 'BANG')
-        p.line([(x, ys[0]), (X[-1], ys[0])], 'BANG')
-        for q in X: p.line([(q, ys[0]), (q, y)], 'BANG')
+            y -= rh; ys.append(y); p.line([(x, y), (X[-1], y)], 'BANG', lw=.35 if r == head - 1 or r == len(rows) - 1 else .13)
+        p.line([(x, ys[0]), (X[-1], ys[0])], 'BANG', lw=.35)
+        for q in X: p.line([(q, ys[0]), (q, y)], 'BANG', lw=.35 if q in (X[0], X[-1]) else .13)
         s.ylow.append((x, y)); return y
+    def cao_hang(s, row, cw, h, b='R', pad=1.2): h *= s.fs; pad = max(pad, .6 * h); return max(len(wrap(str(t), h, cw[i] - 2 * pad, b)) for i, t in enumerate(row)) * h * 1.65 + 1.5
+    def khung_giay(s):
+        """Mép giấy, khung bản vẽ nét 0,7 mm, lề trái 20 mm, ba lề còn lại 10 mm, bốn dấu định tâm, miền 50 mm đánh số và chữ (TCVN 7285:2003)."""
+        p = s.paper; x0, y0, x1, y1 = s.L; W, H = s.W, s.H; K = dict(lw=.35); p.rect(0, 0, W, H, 'NET-MANH'); p.rect(x0, y0, x1, y1, 'KHUNG-TEN', lw=.7); p.rect(x0 - 5, y0 - 5, x1 + 5, y1 + 5, 'KHUNG-TEN', lw=.18)
+        for q in ([(W / 2, 0), (W / 2, y0 + 5)], [(W / 2, H), (W / 2, y1 - 5)], [(0, H / 2), (x0 + 5, H / 2)], [(W, H / 2), (x1 - 5, H / 2)]): p.line(q, 'KHUNG-TEN', lw=.7, tam=1)
+        def chia(c, a, b): n = int((c - a) // 50); q = [c + 50 * i for i in range(-n, int((b - c) // 50) + 1)]; q = [z for z in q if z - a > 12 and b - z > 12]; return [a] + q + [b]
+        X = chia(W / 2, x0, x1); Y = chia(H / 2, y0, y1)[::-1]; CH = 'ABCDEFGHJKLMNPQRSTUVWXYZ'
+        for i, (a, b) in enumerate(zip(X, X[1:])):
+            for y in (y0 - 2.5, y1 + 2.5): p.text((a + b) / 2, y, str(i + 1), 2.5, vien=1)
+            if i: [p.line([(a, y), (a, y + 5)], 'KHUNG-TEN', lw=.18) for y in (y0 - 5, y1)]
+        for i, (a, b) in enumerate(zip(Y, Y[1:])):
+            for x in (x0 - 2.5, x1 + 2.5): p.text(x, (a + b) / 2, CH[i], 2.5, vien=1)
+            if i: [p.line([(x, a), (x + 5, a)], 'KHUNG-TEN', lw=.18) for x in (x0 - 5, x1)]
+    def khung_ten(s, loai='', so='', ty_le='', giai_doan='', cong_trinh='', ten='', **o):
+        """Khung tên 180 x 65 mm ở góc dưới bên phải, 15 ô theo mẫu dự thảo thay TCVN 5571:2012 (nay là TCVN 14633:2026, chưa đối chiếu bản phát hành)."""
+        la = set(o) - set(KHUNG_TEN)
+        if la: raise SystemExit('"khung_ten" có khóa lạ: ' + ', '.join(sorted(la)) + '. Được dùng: ' + ', '.join(KHUNG_TEN))
+        p = s.paper; k = {**KHUNG_TEN, **{a: b for a, b in o.items() if b}}; X, Y = s.L[2] - 180, s.L[1]; T = Y + 65; s.tb = (X, Y, X + 180, T); p.rect(X, Y, X + 180, T, 'KHUNG-TEN', lw=.7); ln = lambda a, b, c, d, lw=.35: p.line([(X + a, Y + b), (X + c, Y + d)], 'KHUNG-TEN', lw=lw); M = 90
+        ln(M, 0, M, 65); ln(0, 49, 180, 49); ln(M, 21, 180, 21); ln(M + 25, 0, M + 25, 21); ln(M + 65, 0, M + 65, 21); ln(M, 7, M + 65, 7); ln(30, 0, 30, 49, .18); ln(60, 0, 60, 49, .18); [ln(0, 7 * i, M, 7 * i, .18) for i in range(1, 7)]
+        def o_(x, y, w, h, nhan, t, c, f='B'):      # nhãn nhỏ ở góc, nội dung giữa ô, tự hạ khổ chữ cho vừa
+            nhan and p.text(X + x + 1.5, Y + y + h - 2, nhan, 2, a='l', f='I'); con = h - (3.6 if nhan else 0)
+            for c in [q for q in (5, 3.5, 2.5, 2) if q <= c]:
+                ls = [l for z in str(t).split('\n') for l in wrap(z, c, w - 3, f)]
+                if len(ls) * c * 1.6 <= con + .6 and all(sw(l, c, f) <= w - 2 for l in ls): break
+            for r in range(8, int(w) - 2):      # chia dòng đều nhau, không để rớt một hai chữ
+                l2 = [l for z in str(t).split('\n') for l in wrap(z, c, r, f)]
+                if len(l2) <= len(ls) and max(sw(l, c, f) for l in l2) <= w - 2: ls = l2; break
+            toi_da = max(1, int((con + .6) / (c * 1.6)))
+            if len(ls) > toi_da: print(f'KHUNG TÊN: nội dung quá dài, bị cắt, hãy rút gọn: {t!r}'); ls = ls[:toi_da - 1] + [ls[toi_da - 1] + ' ...']
+            e = c * 1.6; yy = Y + y + con / 2 + (len(ls) - 1) / 2 * e
+            for i, l in enumerate(ls): p.text(X + x + w / 2, yy - i * e, l, c, f=f)
+        o_(0, 49, M, 16, 'Đơn vị thiết kế', k['don_vi'], 2.5); o_(M, 49, 90, 16, 'Công trình, chủ đầu tư', (k['cong_trinh'] or cong_trinh) + (f"\n{k['dia_diem']}" if k['dia_diem'] else '') + f"\nChủ đầu tư: {k['chu_dau_tu']}", 2.5)
+        o_(M, 21, 90, 28, 'Tên bản vẽ', (ten or s.name).upper() if not ten else ten, 3.5); o_(M, 7, 25, 14, 'Tỷ lệ', ty_le, 2.5); o_(M + 25, 7, 40, 14, 'Loại hồ sơ', k['giai_doan'] or giai_doan, 2.5); o_(M + 65, 0, 25, 21, loai, s.code + (f'\nTờ {so}' if so else ''), 3.5)
+        p.text(X + M + 12.5, Y + 3.5, f"Sửa đổi: {k['sua_doi']}", 2); p.text(X + M + 45, Y + 3.5, 'Ngày: ' + (k['ngay'] or '..../..../........'), 2)
+        for i, (a, b) in enumerate((('Đại diện đơn vị', k['dai_dien']), ('Chủ nhiệm thiết kế', k['chu_nhiem']), ('Chủ trì thiết kế', k['chu_tri']), ('Người thiết kế', k['thiet_ke']), ('Người kiểm tra', k['kiem_tra']), ('Người vẽ', k['ve']), ('', ''))): y = Y + 49 - 7 * i - 3.5; p.text(X + 1.5, y, a, 2, a='l'); [p.text(X + 45, y + (len(q) - 1) * 1.55 - 3.1 * j, l, 2, f='R' if b else 'I', col=None if b else .5) for q in [wrap(b or ('(họ tên)' if a else ''), 2, 27, 'R')] for j, l in enumerate(q[:2])]; len(wrap(b or '', 2, 27, 'R')) > 2 and print(f'KHUNG TÊN: tên quá dài, bị cắt: {b!r}'); a and p.text(X + 75, y, '(ký, đóng dấu)' if not i else '(ký)', 2, f='I', col=.5)
     def frame(s, scale=None, date=None):
-        p = s.paper; x0, y0, x1, y1 = s.L
-        p.rect(0, 0, s.W, s.H, 'NET-MANH'); p.rect(x0, y0, x1, y1, 'KHUNG-TEN')
-        w, h = 206, 78; X, Y = x1 - w, y0; s.tb = (X, Y, x1, Y + h)
-        p.rect(X, Y, x1, Y + h, 'KHUNG-TEN')
-        p.frect(X, Y + h - 8, x1, Y + h, .88); p.line([(X, Y + h - 8), (x1, Y + h - 8)], 'KHUNG-TEN')
-        p.text(X + w / 2, Y + h - 4, DU_AN['canh_bao'], 3.0, f='B')
-        a, b = X + 56, x1 - 34; yb = Y + 25
-        p.line([(a, yb), (a, Y + h - 8)], 'KHUNG-TEN'); p.line([(b, yb), (b, Y + h - 8)], 'KHUNG-TEN'); p.line([(X, yb), (x1, yb)], 'KHUNG-TEN')
-        p.text((X + a) / 2, Y + h - 12.5, 'ĐƠN VỊ TƯ VẤN', 2.2, f='B')
-        p.mtext((X + a) / 2, Y + h - 30, '(đơn vị tư vấn có năng lực\nđiền, ký, đóng dấu)', 2.0, f='I')
-        mx = (a + b) / 2
-        p.text(mx, Y + h - 12.5, s.setname, 2.9, f='B'); wmid = b - a - 4
-        p.mtext(mx, Y + h - 20.2, DU_AN['ten'], 2.0)
-        ym = Y + h - 27; p.line([(a, ym), (x1, ym)], 'BANG')
-        ls = wrap(s.name, 2.5, wmid, 'B'); p.mtext(mx, (ym + yb) / 2, ls, 2.5, f='B')
-        cx = (b + x1) / 2; p.text(cx, Y + h - 13.5, s.code, 4.2, f='B'); p.text(cx, Y + h - 21, 'TỜ: ' + s.no, 2.2)
-        p.text(cx, ym - 6, 'NGÀY: ' + (date or DU_AN['ngay']), 2.0); p.mtext(cx, ym - 16, ['TỶ LỆ:'] + wrap(scale or s.scale, 2.0, 32), 2.0)
-        cols = [('GIÁM ĐỐC', .2), ('CHỦ NHIỆM, CHỦ TRÌ', .22), ('KIỂM TRA', .18), ('THIẾT KẾ', .18), ('CHỦ ĐẦU TƯ', .22)]; xx = X
-        for n, q in cols:
-            p.text(xx + w * q / 2, yb - 3, n, 1.9, f='B'); p.mtext(xx + w * q / 2, Y + 9.5, ['(để trống:', 'tên, chữ ký,', 'số chứng chỉ)'] if n != 'CHỦ ĐẦU TƯ' else ['(để trống:', 'tên, chữ ký,', 'đóng dấu)'], 1.8, f='I')
-            xx += w * q
-            if xx < x1 - 1: p.line([(xx, Y), (xx, yb)], 'BANG')
-        p.line([(X, yb - 6), (x1, yb - 6)], 'BANG')
+        """Khung cho hồ sơ A1: khung giấy, khung tên và dòng cảnh báo ngay trên khung tên."""
+        s.khung_giay(); t = DU_AN['ten'].split('\n'); s.khung_ten('Bản vẽ', s.no, scale or s.scale, s.setname, '\n'.join(t), s.name, ngay=date or DU_AN['ngay']); X, Y, x1, T = s.tb; p = s.paper; p.frect(X, T, x1, T + 8, .88); p.rect(X, T, x1, T + 8, 'KHUNG-TEN'); p.text((X + x1) / 2, T + 4, DU_AN['canh_bao'], 2.5, f='B'); s.tb = (X, Y, x1, T + 8)
     # ---- hình học giấy
     def geo(s):
         """trả về (texts, lines, fills) ở toạ độ giấy; dim được phân rã"""
@@ -234,8 +261,8 @@ class Sheet:
                     if T[j]['k']['mask'] and lay not in ('KICH-THUOC', 'KHUNG-TEN', 'BANG', 'COT'): continue
                     err.append(('CHU-NET', T[j]['k']['t'], lay, [round(c) for c in bs[j].centroid.coords[0]]))
         for t, b in zip(T, bs):
-            if not box(*s.L).contains(b): err.append(('NGOAI-KHUNG', t['k']['t'], '', [round(c) for c in b.centroid.coords[0]]))
-            if t['k']['h'] < 1.8: err.append(('CHU-NHO', t['k']['t'], t['k']['h'], ''))
+            if not t['k'].get('vien') and not box(*s.L).contains(b): err.append(('NGOAI-KHUNG', t['k']['t'], '', [round(c) for c in b.centroid.coords[0]]))
+            if t['k']['h'] < 2: err.append(('CHU-NHO', t['k']['t'], t['k']['h'], ''))
         for ext, holes, col, lay in Fi:
             if (col if not isinstance(col, tuple) else min(col)) < .5:
                 q = Polygon(ext, holes)
@@ -250,6 +277,7 @@ def gray(c, col, stroke=False):
 
 
 def to_pdf(sheets, path, title):
+    if any('demo' in k['t'].lower() for s in sheets for typ, _, k in s.pr if typ == 'text'): print('LƯU Ý: khung tên đang dùng thông tin DEMO. Dự án thật phải thay khung_ten bằng tên thật hoặc xóa.')
     c = canvas.Canvas(path, initialFontName='R', pageCompression=1); c.setTitle(title); c.setAuthor(''); c.setSubject('Hồ sơ sơ bộ - chưa đủ điều kiện nộp xin phép')
     for s in sheets:
         c.setPageSize((s.W * MM, s.H * MM)); c.scale(MM, MM); T, L, Fi = s.geo()

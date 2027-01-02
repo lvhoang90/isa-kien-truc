@@ -1,8 +1,8 @@
 # Bản quyền (c) 2027 Lương Việt Hoàng, Viện ISA. Giấy phép CC BY 4.0, xem LICENSE.txt
-"""Sơ đồ thoát nạn từng tầng, khổ A3, PDF và DXF.  python thoat_nan.py <tầng.json> <thư mục ra> [--hoan-cong 1|2]
+"""Sơ đồ thoát nạn từng tầng, khổ A3 đến A1 theo cỡ nhà, PDF và DXF.  python thoat_nan.py <tầng.json> <thư mục ra> [--hoan-cong 1|2]
 Tự tìm đường đi ngắn nhất (lưới 0,1 m, lối rộng từ 0,8 m, cách mép sàn và đồ đạc 0,4 m) từ chỗ có người xa nhất tới lối ra gần nhất, và đường dài nhất khi lối gần nhất bị chặn, xét mọi chỗ ngồi.
 Đo thêm bề rộng lối liền giữa các lối ra: QCVN 06 mục 3.3.6 cần từ 1,0 m, hành lang chung trên 50 người từ 1,2 m. Đo riêng ô cửa hẹp nhất phải đi qua giữa các lối ra. Mã thoát khác 0 khi có chỗ kẹt, chỗ chỉ còn một lối, tầng chỉ có một lối ra, hoặc lối ra bị bịt (không chỗ ngồi nào tới được).
---hoan-cong: thêm khung dấu bản vẽ hoàn công theo Phụ lục IIb Nghị định 207/2026/NĐ-CP (1: một nhà thầu; 2: thầu chính, thầu phụ, EPC, chìa khóa trao tay). Ô tên, ngày, chữ ký luôn để trống.
+--hoan-cong: thêm khung dấu bản vẽ hoàn công theo Phụ lục IIb Nghị định 207/2026/NĐ-CP (1: một nhà thầu; 2: thầu chính, thầu phụ, EPC, chìa khóa trao tay). Tên lấy từ khóa "khung_ten" nếu có; ngày và chữ ký luôn để trống.
 Tệp vào, đơn vị mét: {ten, tang: [{ten, nguoi, san: [[x, y]...] hoặc nhiều mảng, phong: [{ten, dg}], loi: [{ten, dg}], do: [[x0, y0, x1, y1]], cua: [[x, y, rộng]], loi_ra: [[x, y, rộng, hướng độ]], loi_ra_rieng: như loi_ra, cho cửa buồng thang mở thẳng ra ngoài ở tầng trệt mà người trong tầng không đi qua, diem: [[x, y]], thap: [[[x, y]...]] vùng cao dưới 2 m hoặc vướng kết cấu, lan_can: [[[x, y], [x, y]]]}]}"""
 import json, math, os, sys, numpy as np
 from shapely import contains_xy
@@ -86,18 +86,22 @@ def duong(t, san, tu, rong=.8):
     return ve(m1), ve(m2), kep, mot, bit
 DAU = {1: ['Người lập', 'Chỉ huy trưởng công trình hoặc giám đốc dự án', 'Tư vấn giám sát trưởng'],
        2: ['Người lập', 'Chỉ huy trưởng hoặc giám đốc dự án của nhà thầu phụ', 'Chỉ huy trưởng hoặc giám đốc dự án của nhà thầu chính', 'Tư vấn giám sát trưởng']}
-def dau_hoan_cong(s, x, y, w, mau):
+def dau_hoan_cong(s, x, y, w, mau, kt={}):
     """Khung dấu hoàn công; x, y là góc dưới trái, mm giấy"""
     from engine import wrap
     p = s.paper; C = DAU[mau]; h = 46; n = len(C); p.rect(x, y, x + w, y + h, 'KHUNG-TEN', col=(.8, 0, 0)); R_ = (.8, 0, 0)
     for z in (h - 8, h - 20): p.line([(x, y + z), (x + w, y + z)], 'BANG', col=R_)
-    p.text(x + w / 2, y + h - 4, 'TÊN NHÀ THẦU THI CÔNG XÂY DỰNG', 2.2, f='B', col=R_); p.text(x + w / 2, y + h - 11.7, 'BẢN VẼ HOÀN CÔNG', 3, f='B', col=R_); p.text(x + w / 2, y + h - 17, 'Ngày ..... tháng ..... năm .....', 2, col=R_)
+    p.text(x + w / 2, y + h - 4, kt.get('nha_thau') or 'TÊN NHÀ THẦU THI CÔNG XÂY DỰNG', 2.2, f='B', col=R_); p.text(x + w / 2, y + h - 11.7, 'BẢN VẼ HOÀN CÔNG', 3, f='B', col=R_); p.text(x + w / 2, y + h - 17, 'Ngày ..... tháng ..... năm .....', 2, col=R_)
+    TN = [kt.get(k, '') for k in (('lap_hoan_cong', 'chi_huy', 'giam_sat') if n == 3 else ('lap_hoan_cong', 'chi_huy_phu', 'chi_huy', 'giam_sat'))]
     for i, t in enumerate(C):
+        TN[i] and p.text(x + w * (i + .5) / n, y + 8.5, TN[i], 2, col=R_)
         a = x + w * i / n; i and p.line([(a, y), (a, y + h - 20)], 'BANG', col=R_); p.mtext(a + w / n / 2, y + h - 26.5, wrap(t, 1.8, w / n - 3, 'B'), 1.8, f='B', col=R_); p.mtext(a + w / n / 2, y + 4.5, wrap('(họ tên, chữ ký)' if 'Chỉ huy' in t else '(họ tên, chức vụ, chữ ký)', 1.8, w / n - 3, 'I'), 1.8, f='I', col=R_)
-def to(t, ten, no, hc=0, S=None):
-    san, tu = nha(t); d1, d2, kep, mot, bit = duong(t, san, tu); rn, ch = rong_noi(t, san, tu); s = Sheet('TN-%02d' % no, t['ten'], 420, 297, scale=''); s.L = (20, 10, 410, 287); p = s.paper; p.rect(20, 10, 410, 287, 'KHUNG-TEN'); x0, y0, x1, y1 = [q * 1000 for q in san.bounds]
-    S = S or next(k for k in (50, 75, 100, 125, 150, 200, 250, 300, 400, 500, 750, 1000, 1500, 2000, 5000) if (x1 - x0) / k < 225 and (y1 - y0) / k < 225)
-    v = s.view(S, 20 + (255 - (x1 - x0) / S) / 2, 28 + (232 - (y1 - y0) / S) / 2, x0, y0, name=t['ten']); k_ = lambda g: __import__('shapely').affinity.scale(g, 1000, 1000, origin=(0, 0)); m = lambda q: [(a * 1000, b * 1000) for a, b in q]
+def to(t, ten, no, hc=0, kho=None, kt={}):
+    san, tu = nha(t); d1, d2, kep, mot, bit = duong(t, san, tu); rn, ch = rong_noi(t, san, tu); x0, y0, x1, y1 = [q * 1000 for q in san.bounds]
+    from engine import KHO, chon_kho
+    kho = kho or chon_kho(x1 - x0, y1 - y0, le=(0, 12)); kho, S = kho
+    W, H = KHO[kho]; s = Sheet('TN-%02d' % no, t['ten'], W, H, scale=''); s.L = (20, 10, W - 10, H - 10); p = s.paper; s.khung_giay(); s.kho = (kho, S); s.fs = 1.25 if kho != 'A3' else 1
+    v = s.view(S, 20 + (W - 210 - (x1 - x0) / S) / 2, 14 + (H - 54 - (y1 - y0) / S) / 2, x0, y0, name=t['ten']); k_ = lambda g: __import__('shapely').affinity.scale(g, 1000, 1000, origin=(0, 0)); m = lambda q: [(a * 1000, b * 1000) for a, b in q]
     v.fill(k_(san), .97); v.outline(k_(san), 'TUONG'); [v.fill(k_(g), (.96, .86, .84)) for g in getattr(chan(dict(thap=t.get('thap', []))), 'geoms', [chan(dict(thap=t.get('thap', [])))]) if g.area > .05]; v.fill(k_(tu), .35); [v.line(m(q), 'THIET-BI', lw=.35) for q in t.get('lan_can', [])]
     for q in t.get('do', []): v.rect(*[a * 1000 for a in q], 'THIET-BI')
     for d, c, lw, ds in ((d2, DO_, .55, 'dut'), (d1, XANH, .9, '')):
@@ -109,10 +113,10 @@ def to(t, ten, no, hc=0, S=None):
     bien = []
     tuyen = unary_union([LineString(m(d[0])).buffer(.8 * S) for d in (d1, d2) if d] + [k_(tu).buffer(.5 * S), k_(san).boundary] + [box(*[a * 1000 for a in q]) for q in t.get('do', [])])
     for i, (x, y, w, h) in enumerate(t['loi_ra'] + (t.get('loi_ra_rieng') or [])):      # nhãn lối ra: chọn chỗ gần cửa không đè lên đường, tường, đồ đạc
-        n = f'LỐI RA {i + 1}' if i < len(t['loi_ra']) else 'CỬA THANG'; W = sw(n, 2.2, 'B') / 2 + 1.5; o = []
+        n = f'LỐI RA {i + 1}' if i < len(t['loi_ra']) else 'CỬA THANG'; nr = sw(n, 2.2, 'B') / 2 + 1.5; o = []
         for r in (6, 8, 10, 13, 16, 20):
             for lech in (0, 30, -30, 60, -60, 90, -90):
-                g = math.radians(h + lech); cx, cy = x * 1000 + math.cos(g) * r * S * (1.6 if abs(math.cos(g)) > .7 else 1), y * 1000 + math.sin(g) * r * S; o.append((cx, cy, box(cx - W * S, cy - 2.4 * S, cx + W * S, cy + 2.4 * S)))
+                g = math.radians(h + lech); cx, cy = x * 1000 + math.cos(g) * r * S * (1.6 if abs(math.cos(g)) > .7 else 1), y * 1000 + math.sin(g) * r * S; o.append((cx, cy, box(cx - nr * S, cy - 2.4 * S, cx + nr * S, cy + 2.4 * S)))
         cx, cy, k = next((q for q in o if not q[2].intersects(tuyen) and not any(q[2].intersects(z) for z in bien)), o[1]); v.fill(k, .99); v.outline(k, 'THOAT-NAN'); v.text(cx, cy, n, 2.2, f='B', col=XANH); bien.append(k)
     ve = unary_union([LineString(m(d[0])).buffer(1.5 * S) for d in (d1, d2) if d] + bien + [k_(tu).buffer(.5 * S)] + [box(*[a * 1000 for a in q]) for q in t.get('do', [])])
     for q in t.get('phong', []) + t.get('loi', []):      # tên phòng: chỉ ghi khi có chỗ trống vừa chữ
@@ -121,18 +125,17 @@ def to(t, ten, no, hc=0, S=None):
         for z in sorted(np.linspace(b + h, e - h, 15) if e - b > 2 * h else [(b + e) / 2], key=lambda z: abs(z - (b + e) / 2)):
             o = box((a + c) / 2 - w, z - h * .8, (a + c) / 2 + w, z + h * .8)
             if g.contains(o) and not o.intersects(ve): v.text((a + c) / 2, z, q['ten'], 1.9); break
-    p.text(25, 280, 'SƠ ĐỒ THOÁT NẠN', 4, a='l', f='B'); p.text(25, 272, f"{ten}. {t['ten']}", 2.8, a='l'); p.line([(278, 10), (278, 287)], 'BANG'); X = 284; y = 280
+    p.text(25, H - 18, 'SƠ ĐỒ THOÁT NẠN', 3.5, a='l', f='B'); p.text(25, H - 25, f"{ten}. {t['ten']}", 2.5, a='l'); p.line([(W - 190, 75), (W - 190, H - 10)], 'KHUNG-TEN', lw=.35); X = W - 185; y = H - 16; s.tw = 170
     so = lambda q: ('%.1f' % q).replace('.', ',')
     rows = [['Nội dung', 'Trị số'], ['Diện tích sàn', f'{so(san.area)} m2'], ['Số người tính toán', str(t.get('nguoi', 'chưa có'))], ['Số lối ra thoát nạn', str(len(t['loi_ra']))]] + ([['Cửa buồng thang ra thẳng ngoài', str(len(t['loi_ra_rieng']))]] if t.get('loi_ra_rieng') else []) + ([['Xa nhất tới lối gần nhất', f'{so(d1[1])} m, lối {d1[2] + 1}']] if d1 else []) + ([['Xa nhất khi lối gần nhất bị chặn', f'{so(d2[1])} m, lối {d2[2] + 1}' if d2 else 'không còn lối']] if d1 else []) + ([['Rộng lối liền giữa các lối ra', ('từ ' + ('%.2f' % rn).replace('.', ',') + ' m') if rn else 'dưới 0,8 m'], ['Cửa hẹp nhất giữa các lối ra', ('%.2f' % ch).replace('.', ',') + ' m' if ch else 'không qua cửa nào' if rn else 'không đo được']] if rn is not None else []) + ([['KẸT: chỗ không có lối đi 0,8 m', str(kep)]] if kep else []) + ([['HỎNG: chỗ chỉ tới được một lối', str(mot)]] if mot else []) + ([['HỎNG: lối ra bị bịt', ', '.join(map(str, bit))]] if bit else [])
-    y = s.table(X, y, [70, 50], rows, h=2.2) - 8; p.text(X, y, 'KÝ HIỆU', 2.6, a='l', f='B'); y -= 7
-    for c, lw, ds, n in ((XANH, .9, '', 'Đường tới lối ra gần nhất'), (DO_, .55, 'dut', 'Đường dài nhất khi lối gần nhất bị chặn')): p.line([(X, y), (X + 16, y)], 'THOAT-NAN', col=c, lw=lw, ds=ds); p.text(X + 20, y, n, 2.1, a='l'); y -= 6.5
-    if any(Polygon(q).area > .05 for q in t.get('thap', [])): p.fill(box(X + 2, y - 2, X + 14, y + 2), (.96, .86, .84)); p.text(X + 20, y, 'Cao dưới 2 m hoặc vướng kết cấu: không tính là lối đi', 2.1, a='l'); y -= 6.5
-    p.fill(Point(X + 8, y).buffer(1.7), XANH, 'THOAT-NAN'); p.text(X + 20, y, 'Chỗ có người xa nhất (cam: khi lối gần nhất bị chặn)', 2.1, a='l'); y -= 9
-    s.para(X, y, 120, ['1. Quãng đường đo theo lối đi, không đo đường thẳng.', '2. Cửa trên đường thoát mở theo chiều thoát, không khóa chặn từ trong.', '3. Đèn chỉ dẫn, bình, họng nước, đầu báo: đơn vị thiết kế PCCC bố trí.', '4. Căn cứ: QCVN 06:2022/BXD và Sửa đổi 1:2023, mục 3.2, 3.3, Phụ lục G.'], 2.1, head='GHI CHÚ')
-    if hc: dau_hoan_cong(s, 283, 66, 122, hc)
-    p.line([(278, 58), (410, 58)], 'KHUNG-TEN'); p.text(344, 52, s.code, 4, f='B'); p.text(344, 44.5, f'TỶ LỆ 1:{S}, KHỔ A3', 2.2); p.line([(278, 38), (410, 38)], 'BANG')
-    s.para(283, 34, 122, ['Sơ đồ do máy tính lập để soát phương án. Đơn vị thiết kế có chức năng kiểm tra, ký và đóng dấu trước khi dùng trong hồ sơ.' if not hc else 'Mẫu khung hoàn công. Chỉ có giá trị khi nhà thầu thi công đo thực tế, ghi đúng kích thước, vật liệu, thiết bị đã lắp và các bên ký.'], 2.1, f='I')
-    p.text(283, 13.4, 'ISA Kiến Trúc, Lương Việt Hoàng, Viện ISA (CC BY 4.0)', 1.8, a='l'); return s, d1, d2, kep, mot, bit, rn, ch
+    y = s.table(X, y, [70, 50], rows, h=2.2) - 8; p.text(X, y, 'KÝ HIỆU', 2.5, a='l', f='B'); y -= 7
+    for c, lw, ds, n in ((XANH, .9, '', 'Đường tới lối ra gần nhất'), (DO_, .55, 'dut', 'Đường dài nhất khi lối gần nhất bị chặn')): p.line([(X, y), (X + 16, y)], 'THOAT-NAN', col=c, lw=lw, ds=ds); p.text(X + 20, y, n, 2 * s.fs, a='l'); y -= 7
+    if any(Polygon(q).area > .05 for q in t.get('thap', [])): p.fill(box(X + 2, y - 2, X + 14, y + 2), (.96, .86, .84)); p.text(X + 20, y, 'Cao dưới 2 m hoặc vướng kết cấu: không tính là lối đi', 2 * s.fs, a='l'); y -= 6.5
+    p.fill(Point(X + 8, y).buffer(1.7), XANH, 'THOAT-NAN'); p.text(X + 20, y, 'Chỗ có người xa nhất (cam: khi lối gần nhất bị chặn)', 2 * s.fs, a='l'); y -= 9
+    s.para(X, y, 170, ['1. Quãng đường đo theo lối đi, không đo đường thẳng.', '2. Cửa trên đường thoát mở theo chiều thoát, không khóa chặn từ trong.', '3. Đèn chỉ dẫn, bình, họng nước, đầu báo: đơn vị thiết kế PCCC bố trí.', '4. Căn cứ: QCVN 06:2022/BXD và Sửa đổi 1:2023, mục 3.2, 3.3, Phụ lục G.'], 2, head='GHI CHÚ')
+    if hc: s.tw = None; dau_hoan_cong(s, W - 185, 94, 170, hc, kt)
+    s.para(W - 185, 90, 170, ['Sơ đồ do máy tính lập để soát phương án. Đơn vị thiết kế có chức năng kiểm tra, ký và đóng dấu trước khi dùng trong hồ sơ.' if not hc else 'Mẫu khung hoàn công. Chỉ có giá trị khi nhà thầu thi công đo thực tế, ghi đúng kích thước, vật liệu, thiết bị đã lắp và các bên ký.'], 2.1, f='I')
+    s.para(W - 185, 79.6, 170, 'Lập bằng bộ kỹ năng ISA Kiến Trúc, Lương Việt Hoàng, Viện ISA (CC BY 4.0).', 2, f='I'); return s, d1, d2, kep, mot, bit, rn, ch
 if __name__ == '__main__':
     if len(sys.argv) < 2: raise SystemExit(__doc__)
     a_ = sys.argv[sys.argv.index('--hoan-cong') + 1:][:1] if '--hoan-cong' in sys.argv else ['0']
@@ -141,10 +144,11 @@ if __name__ == '__main__':
     D['ten'] = D.get('ten') or 'Chưa đặt tên'
     if not D.get('tang'): raise SystemExit('Chưa khai tầng nào trong "tang".')
     for i, t in enumerate(D['tang']): kiem_vao(t, i) if isinstance(t, dict) else sys.exit(f'Tầng {i + 1}: khai rỗng hoặc sai dạng.')
+    from engine import chon_kho; Q = [nha(t)[0].bounds for t in D['tang']]; kho = chon_kho(max(q[2] - q[0] for q in Q) * 1000, max(q[3] - q[1] for q in Q) * 1000, le=(0, 12))      # cả bộ cùng khổ giấy, cùng tỷ lệ
     for i, t in enumerate(D['tang']):
-        s, a, b, k, mot, bit, rn, ch = to(t, D['ten'], i + 1, hc); e = s.check(); n += len(e); S.append(s); print(s.code, t['ten'], 'xa nhất', a and round(a[1], 1), 'khi một lối bị chặn', b and round(b[1], 1), 'rộng lối liền', rn, 'cửa hẹp nhất', ch, 'kẹt', k, 'chỉ một lối', mot, 'lối bị bịt', bit, 'xung đột chữ', len(e), e[:3]); so_.append(dict(ten=t['ten'], xa_nhat=a and round(a[1], 1), xa_khi_chan=b and round(b[1], 1), rong_loi=rn, cua_hep=ch or (False if rn else None), ket=k, chi_mot_loi=mot, loi_bi_bit=bit)); (k or mot or bit or not a) and hong.append(t['ten']); len(t['loi_ra']) < 2 and don.append(t['ten'])
+        s, a, b, k, mot, bit, rn, ch = to(t, D['ten'], i + 1, hc, kho, D.get('khung_ten') or {}); s.khung_ten('PCCC', f"{i + 1}/{len(D['tang'])}", f'1:{s.kho[1]}\nKhổ {s.kho[0]}', 'HOÀN CÔNG' if hc else 'THIẾT KẾ CƠ SỞ', D['ten'], f"SƠ ĐỒ THOÁT NẠN\n{t['ten'].upper()}", **(D.get('khung_ten') or {})); e = s.check(); n += len(e); S.append(s); print(s.code, t['ten'], 'xa nhất', a and round(a[1], 1), 'khi một lối bị chặn', b and round(b[1], 1), 'rộng lối liền', rn, 'cửa hẹp nhất', ch, 'kẹt', k, 'chỉ một lối', mot, 'lối bị bịt', bit, 'xung đột chữ', len(e), e[:3]); so_.append(dict(ten=t['ten'], xa_nhat=a and round(a[1], 1), xa_khi_chan=b and round(b[1], 1), rong_loi=rn, cua_hep=ch or (False if rn else None), ket=k, chi_mot_loi=mot, loi_bi_bit=bit)); (k or mot or bit or not a) and hong.append(t['ten']); len(t['loi_ra']) < 2 and don.append(t['ten'])
     f = ra + ('/hoan-cong-thoat-nan' if hc else '/so-do-thoat-nan'); to_pdf(S, f + '.pdf', 'Sơ đồ thoát nạn - ' + D['ten']); to_dxf(S, f + '.dxf'); json.dump(so_, open(f + '.json', 'w', encoding='utf8'), ensure_ascii=False, indent=1)
     print('ĐÃ XUẤT SƠ ĐỒ' if not n else f'CÒN {n} CHỖ CHỒNG CHỮ')
     if don: print('TẦNG CHỈ CÓ MỘT LỐI RA:', '; '.join(don) + '. Chỉ được phép khi đủ điều kiện QCVN 06, 3.2.6.2.')
     if hong: print('BỐ TRÍ CHƯA THOÁT ĐƯỢC:', '; '.join(hong))
-    if hong or don: sys.exit(2)
+    if hong or don or n: sys.exit(2)

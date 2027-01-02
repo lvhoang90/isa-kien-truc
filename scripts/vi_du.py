@@ -1,8 +1,9 @@
 # Bản quyền (c) 2026 Lương Việt Hoàng, Viện ISA. Giấy phép CC BY 4.0, xem LICENSE.txt
 """Ví dụ chạy được: một dãy nhà GIẢ ĐỊNH, cải tạo 3 phòng thành 2 phòng. Chép tệp này làm khung cho dự án thật.
 Chạy: python vi_du.py ra   (Windows: đặt PYTHONUTF8=1)"""
-import os, sys, engine
+import json, os, sys, engine
 from engine import *
+engine.KHUNG_TEN.update(json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'vi_du', 'du_lieu_mau', 'khung-ten-demo.json'), encoding='utf8')))      # đơn vị, người ký giả lập
 engine.DU_AN.update(ten='DỰ ÁN: VÍ DỤ (SỐ LIỆU GIẢ ĐỊNH)\nKHÔNG PHẢI CÔNG TRÌNH THẬT', ngay='dd/mm/yyyy')
 # ---- MÔ HÌNH: nguồn số duy nhất, đơn vị mm. Bản vẽ, bảng, diện tích đều tính từ đây
 XS = [0, 6000, 12000, 18000]; YS = [0, 7000]; T = 200; H = 3600

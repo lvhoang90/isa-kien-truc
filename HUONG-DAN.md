@@ -1,6 +1,6 @@
 # ISA Kiến Trúc: từ số liệu đến bản vẽ và phối cảnh
 
-Bộ kỹ năng cho trợ lý AI, phiên bản 4.1.
+Bộ kỹ năng cho trợ lý AI, phiên bản 4.2.
 
 ![Chín trong 30 công trình tiêu biểu Việt Nam](anh_mau/cong-trinh-viet-nam.jpg)
 
@@ -14,12 +14,14 @@ Bộ kỹ năng cho trợ lý AI, phiên bản 4.1.
 
 ## Làm được gì
 - Bản vẽ sơ bộ khổ A1 (PDF, DXF), có khung tên, kích thước, bảng diện tích.
+- Khung bản vẽ, khung tên, bảng biểu trình bày theo Nghị định 217/2026/NĐ-CP và dự thảo tiêu chuẩn khung tên mới. Chưa đối chiếu bản phát hành TCVN 14633:2026, xem `references/quy-cach-ban-ve.md`.
 - Mặt bằng tô màu có nội thất.
 - Phối cảnh 3D dựng bằng Blender từ đúng mô hình đó.
 - Cảnh quan, cổng trường, bảng LED, sân thể thao, nội thất phòng học, văn phòng, thư viện, cà phê, phòng lưu trú, vệ sinh.
 - Mười một cảnh cho năm nhóm ngành: bất động sản, công nghiệp, xây dựng, cầu đường, tài chính - ngân hàng. Thêm bếp nhà hàng.
 - Soát mặt bằng DXF: đồ chồng nhau, cửa vướng, lối hẹp, thiết bị nằm ngoài chụp hút.
 - Tự soát một số yêu cầu PCCC, vẽ sơ đồ thoát nạn từng tầng, đặt khung dấu bản vẽ hoàn công, lập bảng theo dõi 59 mục hồ sơ. Phần này giúp chuẩn bị, không thay thẩm định, nghiệm thu và chữ ký của đơn vị đủ điều kiện.
+- Vẽ bản vẽ cơ điện (M&E) mức thiết kế cơ sở cho nhà văn phòng: điện, chiếu sáng, điều hòa, cấp thoát nước, báo cháy, chữa cháy, mạng, camera, BMS; có bảng tính Excel và bảng ranh giới khi tách gói PCCC. Kỹ sư M&E phải kiểm và ký.
 - Từ cùng mô hình xuất bảng khối lượng (CSV), IFC cho phần mềm BIM, GLB và trang xem 3D.
 - Đọc bảng của bạn: bảng lô đất thành sa bàn, bảng số liệu thành biểu đồ khối.
 - 52 nhân vật 3D: học sinh sơ mi trắng, áo dài, thầy cô, người chơi thể thao, đầu bếp, công nhân, kỹ sư, khách đi đường, đoàn bay ba hãng; có mã để tạo thêm và đổi đồng phục.
@@ -53,6 +55,7 @@ Ra "KẾT LUẬN: GÓI CHẠY TỐT" là dùng được. Làm 3D thì cài `requ
 ## Câu lệnh để thử
 - "Soát giúp mặt bằng DXF này, chỗ nào vướng thì đánh số cho tôi."
 - "Tự soát PCCC tòa nhà này và vẽ sơ đồ thoát nạn từng tầng." (kết quả để chuẩn bị, không thay thẩm định)
+- "Vẽ M&E sơ bộ cho văn phòng 5 tầng này, tách riêng gói PCCC." (kỹ sư M&E phải kiểm và ký)
 - "Lập bảng theo dõi hồ sơ nghiệm thu, hoàn công cho công trình của tôi."
 - "Dựng nhà xưởng 40 x 20 m, xuất bảng khối lượng và IFC."
 - "Vẽ công trường 8 tầng ở ngày 60, 150 và 300."

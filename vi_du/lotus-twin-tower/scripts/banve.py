@@ -2,6 +2,7 @@
 import chung, math, os, engine, mo_hinh as M
 from engine import *
 from shapely.ops import unary_union as U
+import json; engine.KHUNG_TEN.update({**json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'du_lieu_mau', 'khung-ten-demo.json'), encoding='utf8')), 'ngay': ''})      # đơn vị, người ký giả lập
 engine.DU_AN.update(ten='CÔNG TRÌNH MẪU: LOTUS TWIN TOWER, 45 TẦNG\nSỐ LIỆU GIẢ ĐỊNH, KHÔNG PHẢI CÔNG TRÌNH THẬT', ngay='12/2026')
 vn = lambda v, k=1: f'{v:,.{k}f}'.translate(str.maketrans(',.', '.,')); Z = M.CAO; L, W = M.L, M.W; D = M.DE; XANH = (.78, .92, .96)
 s = Sheet('KT-01', 'MẶT ĐỨNG, MẶT CẮT, MẶT BẰNG', setname='BẢN VẼ KIẾN TRÚC SƠ BỘ', scale='1:600, 1:250, 1:750'); s.no = '01/01'

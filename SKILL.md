@@ -1,10 +1,10 @@
 ---
 name: isa-kien-truc
-description: Vẽ hồ sơ xin phép, soát mặt bằng DXF, tự soát PCCC, sơ đồ thoát nạn, hồ sơ hoàn công, dựng 3D Blender, khối lượng, IFC. Dùng cho kiến trúc, nội thất, bếp, bất động sản, xây dựng, nhà xưởng, cầu đường, ngân hàng ở Việt Nam.
+description: Vẽ hồ sơ xin phép, soát mặt bằng DXF, tự soát PCCC, sơ đồ thoát nạn, hoàn công, bản vẽ cơ điện M&E sơ bộ, dựng 3D Blender, khối lượng, IFC. Dùng cho kiến trúc, nội thất, bếp, bất động sản, xây dựng, nhà xưởng, cầu đường, ngân hàng ở Việt Nam.
 license: CC-BY-4.0, xem LICENSE.txt
 metadata:
   author: Lương Việt Hoàng, Viện ISA
-  version: "4.1"
+  version: "4.2"
 ---
 
 # ISA Kiến Trúc: từ số liệu đến bản vẽ và phối cảnh
@@ -21,6 +21,8 @@ Mọi ảnh kiến trúc, công trình phải có cảm xúc, chất riêng, "c�
 | Kiểm hồ sơ, tra quy định | `references/phap-ly.md`, bước 7 |
 | Thiết kế nhà hình tự do, khối khó | `references/khoi-tu-do.md` |
 | Tự soát một phần yêu cầu PCCC, sơ đồ thoát nạn, danh mục hồ sơ nghiệm thu và hoàn công (không thay thẩm định) | `references/pccc-hoan-cong.md`, `scripts/pccc.py`, `scripts/thoat_nan.py`, `scripts/ho_so_hoan_cong.py` |
+| Bản vẽ cơ điện (M&E) mức thiết kế cơ sở cho văn phòng: điện, chiếu sáng, chống sét, điều hòa, cấp thoát nước, báo cháy, chữa cháy, điện nhẹ, BMS, ranh giới gói thầu, liên động | `references/co-dien.md`, `scripts/me_ve.py` |
+| Khổ giấy, khung tên, người ký, khổ chữ, tỷ lệ, bảng biểu, trang in theo quy định hiện hành | `references/quy-cach-ban-ve.md` |
 | Soát mặt bằng CAD: đồ chồng nhau, cửa vướng, lối hẹp, ngoài vùng chụp hút | `scripts/soat_dxf.py`, mục "Soát mặt bằng" |
 | Mặt bằng màu, phối cảnh ban ngày nhà thấp tầng | `scripts/mat_bang_mau.py`, `scripts/phoi_canh.py`, `scripts/hau_ky.py` |
 | Sân vườn, cổng, bảng tên, nội thất từng phòng, có người trong ảnh | `references/dung-canh-3d.md`, `scripts_3d/`, `nguoi3d/` |
@@ -62,7 +64,7 @@ Trợ lý trên web hoặc điện thoại có thể không cài được thư v
 2. **Đọc luật** ở `references/phap-ly.md`, mở lại văn bản gốc và kiểm hiệu lực tại ngày làm.
 3. **Viết một mô hình duy nhất** (mm): trục, tường, cửa, thang, phòng, ranh đất. Bản vẽ, bảng diện tích, DXF đều đọc từ đó. Không gõ tay diện tích hay kích thước vào bản vẽ.
 4. **Lập danh mục tờ** theo Điều 57 (xây mới) hoặc Điều 61 (cải tạo), rồi vẽ từng tờ. Khung mẫu: `scripts/vi_du.py`.
-5. **Kiểm máy:** `Sheet.check()` từng tờ (chữ đè chữ, chữ đè nét, ra ngoài khung, chữ nhỏ hơn 1,8 mm) phải bằng 0; `kiem_tra.py` trên tệp xuất ra phải SẠCH.
+5. **Kiểm máy:** `Sheet.check()` từng tờ (chữ đè chữ, chữ đè nét, ra ngoài khung, chữ nhỏ hơn 2 mm) phải bằng 0; `kiem_tra.py` trên tệp xuất ra phải SẠCH.
 6. **Kiểm mắt:** mở ảnh từng tờ ở cỡ đầy đủ. Máy không bắt được cửa mở sai chiều, thang sai hướng, hình lệch giữa các tờ.
 7. **Lập bảng kiểm** từng quy định: bản vẽ bao nhiêu, yêu cầu bao nhiêu, căn cứ, đạt / chưa đạt / chưa đủ dữ liệu. Ghi cả chỗ chưa đạt.
 8. **Thuyết minh:** thông số, căn cứ kèm link, vì sao chưa nộp được, chỗ khác phương án trước, việc cần người quyết, việc phải do đơn vị có chứng chỉ làm.
@@ -78,7 +80,7 @@ python soat_dxf.py mat-bang.dxf ra --loi-di 900          phiếu PNG, PDF và b�
 - Góp ý cho người khác: nêu số đo, hậu quả, một cách sửa. Nói cả chỗ làm tốt.
 
 ## Bộ máy `scripts/engine.py`
-- `engine.DU_AN.update(ten=..., ngay=...)`: khung tên. Ô tư vấn và chữ ký để trống.
+- `engine.DU_AN.update(ten=..., ngay=...)`: tên dự án. `engine.KHUNG_TEN.update(don_vi=..., chu_nhiem=...)`: đơn vị, người ký; ô chữ ký luôn để trống. Quy cách khổ giấy, khung tên 180 x 65 mm, chữ, bảng: `references/quy-cach-ban-ve.md`. Tên trong `khung-ten-demo.json` là giả lập, không đưa vào hồ sơ thật.
 - `s = Sheet(mã, tên, setname=, scale=)`; `s.no='01/10'`; `s.frame()` gọi cuối.
 - `v = s.view(tỷ_lệ, x_giấy, y_giấy, mx, my, name, clip)`: trong view dùng mm thật; `dx, dy, h, off` là mm giấy.
 - `v.line, rect, fill, outline, hatch, circ, text, mtext, dim, chain, bubble, level, arrow, title`; `s.table, s.para` cho bảng và ghi chú.
