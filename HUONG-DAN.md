@@ -1,6 +1,6 @@
 # ISA Kiến Trúc: từ số liệu đến bản vẽ và phối cảnh
 
-Bộ kỹ năng cho trợ lý AI, phiên bản 4.2.
+Bộ kỹ năng cho trợ lý AI, phiên bản 4.3.
 
 ![Chín trong 30 công trình tiêu biểu Việt Nam](anh_mau/cong-trinh-viet-nam.jpg)
 
@@ -17,6 +17,10 @@ Bộ kỹ năng cho trợ lý AI, phiên bản 4.2.
 - Khung bản vẽ, khung tên, bảng biểu trình bày theo Nghị định 217/2026/NĐ-CP và dự thảo tiêu chuẩn khung tên mới. Chưa đối chiếu bản phát hành TCVN 14633:2026, xem `references/quy-cach-ban-ve.md`.
 - Mặt bằng tô màu có nội thất.
 - Phối cảnh 3D dựng bằng Blender từ đúng mô hình đó.
+- Mặt bằng 3D từng tầng: cắt ngang tường, nhìn từ trên, có nội thất, người, màu nhấn từng phòng. Mẫu 9 tầng Mắt Gió và 8 tầng Universe House.
+- Nhà ghép nhiều khối đa diện, lớp gương kính vạn hoa, hội trường 132 chỗ: ví dụ Universe House.
+- Đồ cho không gian đa năng: bida, bóng bàn, máy chơi game, bàn workshop, ghế hội trường.
+- Hai bộ nhận diện mẫu để tham khảo cách làm: Universe House và Mắt Gió - The Window (logo SVG, biểu tượng, hoa văn, sổ tay PDF).
 - Cảnh quan, cổng trường, bảng LED, sân thể thao, nội thất phòng học, văn phòng, thư viện, cà phê, phòng lưu trú, vệ sinh.
 - Mười một cảnh cho năm nhóm ngành: bất động sản, công nghiệp, xây dựng, cầu đường, tài chính - ngân hàng. Thêm bếp nhà hàng.
 - Soát mặt bằng DXF: đồ chồng nhau, cửa vướng, lối hẹp, thiết bị nằm ngoài chụp hút.
@@ -43,7 +47,7 @@ Bộ kỹ năng cho trợ lý AI, phiên bản 4.2.
 
 Tên mục có thể đổi theo phiên bản ứng dụng. Muốn chạy đủ, kể cả 3D, thì dùng Claude Code hoặc Gemini CLI trên máy có Python và Blender. Bản web có thể chỉ tư vấn, lập số liệu và bảng kiểm.
 
-Có hai tệp: bản đủ (khoảng 138 MB) và bản gọn (khoảng 21 MB). Trang web báo tệp quá lớn thì tải bản gọn; bản này không kèm người và xe quanh công trình tiêu biểu, chỉ có trời trưa và trời hoàng hôn, các phần khác vẫn chạy.
+Có hai tệp: bản đủ (khoảng 166 MB) và bản gọn (khoảng 27 MB). Trang web báo tệp quá lớn thì tải bản gọn; bản này không kèm người và xe quanh công trình tiêu biểu, chỉ có trời trưa và trời hoàng hôn, không kèm hai sổ tay nhận diện PDF, các phần khác vẫn chạy.
 
 ## Kiểm sau khi cài
 ```
@@ -54,6 +58,8 @@ Ra "KẾT LUẬN: GÓI CHẠY TỐT" là dùng được. Làm 3D thì cài `requ
 
 ## Câu lệnh để thử
 - "Soát giúp mặt bằng DXF này, chỗ nào vướng thì đánh số cho tôi."
+- "Dựng mặt bằng 3D từng tầng theo bố trí này, xong ghép thành một tấm."
+- "Dựng tầng vui chơi có hai bàn bida, bóng bàn và máy chơi game."
 - "Tự soát PCCC tòa nhà này và vẽ sơ đồ thoát nạn từng tầng." (kết quả để chuẩn bị, không thay thẩm định)
 - "Vẽ M&E sơ bộ cho văn phòng 5 tầng này, tách riêng gói PCCC." (kỹ sư M&E phải kiểm và ký)
 - "Lập bảng theo dõi hồ sơ nghiệm thu, hoàn công cho công trình của tôi."

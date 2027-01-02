@@ -31,6 +31,8 @@ Công trình thật: đọc trục, tường, cửa từ mô hình của dự á
 | `canh_quan.py` | `tham_co san_gach_co loi_di duong_xe bo_via`; `cay_bong_mat cau_vua bui_xen bui_thap khom_hoa duong_xi hang_rao_cay da_canh bon_hoa`; `quang_truong ho_sen gian_hoa ban_du ban_bang ghe_dai den_vuon`; `san_bong_chuyen san_bong_ro_3x3 khu_tap den_san` |
 | `ngoai_that.py` | `cong_go` (trụ biểu trưng, dầm lam gỗ phủ cây, cửa lùa, chốt bảo vệ, tường đá ong), `chot_bao_ve lam_go hop_go day_leo`; `bang_led bang_ten dia_logo`; `nha_mau` |
 | `noi_that.py` | đồ rời `do('ten', x, y, goc)`, tên xem từ điển `DO`; `cay_chau cay_nho bon_cay vuon_dung lam_tuong lam_tran rem man_hinh bien_phong`; phòng `phong_hoc van_phong thu_vien ca_phe phong_luu_tru ve_sinh`, đổi cỡ bằng `w, d, h` |
+| `vui_choi.py` | `do_khu(loại, x, y, z)` với loại `bida bong_ban game ws trien tra`, chỗ cần chừa xem `KHU`; `hoi_truong(z, (x0, x1, y0, y1))` có sân khấu, ghế, sàn phẳng; gọi `vat_lieu()` trước |
+| `kieu_mat_bang.py` | tranh, kệ, đèn bàn, quầy bếp, chậu cây, nắng và nền cho mặt bằng 3D; xem `references/mat-bang-3d.md` |
 | `xep_nguoi.py` | `nguoi nhom ngoi qua_gan`; danh sách nhân vật ở `NHAN_VAT` |
 | `bep.py` | thiết bị bếp nhà hàng trong `DO`; `chup_hut ke_treo khay_gn`; phòng `bep_nha_hang` |
 | `nganh.py` và năm tệp ngành | xem `nganh.md` |

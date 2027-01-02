@@ -4,7 +4,7 @@ description: Vẽ hồ sơ xin phép, soát mặt bằng DXF, tự soát PCCC, s
 license: CC-BY-4.0, xem LICENSE.txt
 metadata:
   author: Lương Việt Hoàng, Viện ISA
-  version: "4.2"
+  version: "4.3"
 ---
 
 # ISA Kiến Trúc: từ số liệu đến bản vẽ và phối cảnh
@@ -19,7 +19,10 @@ Mọi ảnh kiến trúc, công trình phải có cảm xúc, chất riêng, "c�
 |---|---|
 | Hồ sơ xin phép, cải tạo, tổng mặt bằng (A1, PDF, DXF) | Các bước bên dưới, `scripts/engine.py`, `scripts/vi_du.py` |
 | Kiểm hồ sơ, tra quy định | `references/phap-ly.md`, bước 7 |
-| Thiết kế nhà hình tự do, khối khó | `references/khoi-tu-do.md` |
+| Thiết kế nhà hình tự do, ghép nhiều khối đa diện | `references/khoi-tu-do.md`, mẫu `vi_du/mat-gio/`, `vi_du/universe-house/` |
+| Mặt bằng 3D từng tầng có nội thất, nhìn từ trên | `references/mat-bang-3d.md`, `scripts_3d/kieu_mat_bang.py` |
+| Tầng vui chơi, workshop, hội trường | `scripts_3d/vui_choi.py` |
+| Bộ nhận diện cho công trình | xem mẫu `thuong_hieu/universe-house/`, `thuong_hieu/mat-gio-the-window/` |
 | Tự soát một phần yêu cầu PCCC, sơ đồ thoát nạn, danh mục hồ sơ nghiệm thu và hoàn công (không thay thẩm định) | `references/pccc-hoan-cong.md`, `scripts/pccc.py`, `scripts/thoat_nan.py`, `scripts/ho_so_hoan_cong.py` |
 | Bản vẽ cơ điện (M&E) mức thiết kế cơ sở cho văn phòng: điện, chiếu sáng, chống sét, điều hòa, cấp thoát nước, báo cháy, chữa cháy, điện nhẹ, BMS, ranh giới gói thầu, liên động | `references/co-dien.md`, `scripts/me_ve.py` |
 | Khổ giấy, khung tên, người ký, khổ chữ, tỷ lệ, bảng biểu, trang in theo quy định hiện hành | `references/quy-cach-ban-ve.md` |
@@ -51,6 +54,7 @@ cd ../scripts_3d
 python truong_mau.py ra cong,san,phong_hoc 8 640     -> ba ảnh thử của "Trường Mẫu"
 python biet_thu_mau.py ra 8 640                     -> biệt thự mẫu có nội thất, người, hồ bơi
 python nganh.py                                     -> danh sách 42 cảnh: năm nhóm ngành và 30 công trình tiêu biểu Việt Nam
+python vui_choi.py ra 8 640                         -> phòng thử có bida, bóng bàn, máy chơi game, bàn workshop
 python nganh.py nha_xuong ra 8 640 --soi --xuat csv,ifc     -> ảnh, phiếu soát, bảng khối lượng, IFC
 ```
 Hai nhánh để ở hai thư mục (`ra`, `mau`): `kiem_tra.py` đòi khổ A1 cho mọi PDF trong thư mục. `bpy` cần đúng phiên bản Python nêu trên trang PyPI của nó; không khớp thì cài Blender.

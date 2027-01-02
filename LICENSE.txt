@@ -12,6 +12,10 @@ không bảo đảm các tên đó dùng được trong kinh doanh.
 
 Cảnh "Trường Mẫu" là công trình giả định.
 
+Universe House và Mắt Gió - The Window là công trình giả định; tên và logo chưa tra cứu nhãn hiệu. Universe House không liên quan
+tới nhãn hiệu RUBIK'S của Spin Master Toys UK Limited và không được công ty đó bảo trợ. Logo Universe House dùng chữ Be Vietnam Pro,
+logo The Window dùng chữ Josefin Sans, cả hai theo SIL OFL 1.1; phông Josefin Sans kèm giấy phép ở thuong_hieu/mat-gio-the-window/ma/phong/.
+
 Dữ liệu bản đồ trong du_lieu/thap_viet_osm.json và du_lieu/bieu_tuong_osm.json trích từ OpenStreetMap, (c) những người đóng góp OpenStreetMap, theo giấy phép
 Open Database License 1.0 (ODbL), không thuộc CC BY 4.0 của gói. Ảnh dựng từ dữ liệu này ghi thêm dòng
 "Dữ liệu bản đồ: © OpenStreetMap contributors". Ba mươi công trình tiêu biểu dựng lại để minh họa, không có bảo chứng

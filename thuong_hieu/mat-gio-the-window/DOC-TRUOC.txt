@@ -1,0 +1,5 @@
+MẮT GIÓ - THE WINDOW - BỘ NHẬN DIỆN (công trình mẫu, giả định)
+Tác giả: Lương Việt Hoàng, Viện ISA. Dấu hiệu, biểu tượng, hoa văn: giấy phép CC BY 4.0, dùng lại nhớ ghi nguồn.
+Chữ trong logo lấy từ Josefin Sans (giấy phép OFL).
+Chưa tra cứu nhãn hiệu. Trước khi dùng cho dự án thật, cần tra cả tên và hình.
+Sinh lại hình: cd ma ; python bo.py (ra thư mục ra/, cần fonttools, brotli, numpy)

@@ -1,4 +1,4 @@
-# ISA Kiến Trúc 4.2
+# ISA Kiến Trúc 4.3
 
 **Bộ kỹ năng miễn phí cho Claude và Gemini:** từ số liệu lô đất đến bản vẽ A1, mặt bằng màu, phối cảnh 3D, bảng khối lượng và IFC; tự soát một phần yêu cầu PCCC, vẽ sơ đồ thoát nạn, vẽ cơ điện (M&E) sơ bộ cho văn phòng. Có sẵn 30 công trình tiêu biểu Việt Nam.
 
@@ -11,19 +11,23 @@ Tác giả: **Lương Việt Hoàng, Viện ISA**. Giấy phép [CC BY 4.0](LICE
 ## Tải về
 | Bản | Cách tải | Dùng khi |
 |---|---|---|
-| **Bản gọn** (21 MB) | [tai-ve/isa-kien-truc_v4.2_ban-gon.zip](tai-ve/isa-kien-truc_v4.2_ban-gon.zip), bấm nút tải ở góc phải | Cài trên Claude hoặc Gemini bản web |
+| **Bản gọn** (27 MB) | [tai-ve/isa-kien-truc_v4.3_ban-gon.zip](tai-ve/isa-kien-truc_v4.3_ban-gon.zip), bấm nút tải ở góc phải | Cài trên Claude hoặc Gemini bản web |
 | **Bản đủ** | Nút xanh **Code**, chọn **Download ZIP** | Dựng 3D có đủ 52 nhân vật và sáu kiểu trời |
 
 Bản đủ giải nén ra thư mục `isa-kien-truc-main`; đổi tên thành `isa-kien-truc` trước khi cài.
 
 ## English
-ISA Kiến Trúc is a free skill for Claude and Gemini. It turns plot data into A1 permit-style drawings (PDF, DXF), coloured floor plans, Blender renderings, quantity tables and IFC. Version 4.1 adds a partial self-check against Vietnamese fire-safety codes, evacuation plans and an as-built document tracker; it does not replace official appraisal. Version 4.2 adds concept-level MEP drawings for office buildings, to be checked and signed by a licensed engineer. It ships with 30 Vietnamese landmarks placed on OpenStreetMap data, 46 Vietnamese plant species, 52 3D characters and scenes for real estate, factories, construction, bridges and banking. The documentation is in Vietnamese. By Luong Viet Hoang, ISA Institute, under CC BY 4.0. Landmarks are illustrative rebuilds, not surveyed models. The airlines are fictional.
+ISA Kiến Trúc is a free skill for Claude and Gemini. It turns plot data into A1 permit-style drawings (PDF, DXF), coloured floor plans, Blender renderings, quantity tables and IFC. Version 4.1 adds a partial self-check against Vietnamese fire-safety codes, evacuation plans and an as-built document tracker; it does not replace official appraisal. Version 4.2 adds concept-level MEP drawings for office buildings, to be checked and signed by a licensed engineer. Version 4.3 adds furnished 3D floor plans, a multi-polyhedra building sample (Universe House) and two sample brand kits. It ships with 30 Vietnamese landmarks placed on OpenStreetMap data, 46 Vietnamese plant species, 52 3D characters and scenes for real estate, factories, construction, bridges and banking. The documentation is in Vietnamese. By Luong Viet Hoang, ISA Institute, under CC BY 4.0. Landmarks are illustrative rebuilds, not surveyed models. The airlines are fictional.
 
 ## Làm được gì
 - Bản vẽ sơ bộ khổ A1 (PDF, DXF), có khung tên, kích thước, bảng diện tích.
 - Khung bản vẽ, khung tên, bảng biểu trình bày theo Nghị định 217/2026/NĐ-CP và dự thảo tiêu chuẩn khung tên mới. Chưa đối chiếu bản phát hành TCVN 14633:2026, xem `references/quy-cach-ban-ve.md`.
 - Mặt bằng tô màu có nội thất.
 - Phối cảnh 3D dựng bằng Blender từ đúng mô hình đó.
+- Mặt bằng 3D từng tầng: cắt ngang tường, nhìn từ trên, có nội thất, người, màu nhấn từng phòng. Mẫu 9 tầng Mắt Gió và 8 tầng Universe House.
+- Nhà ghép nhiều khối đa diện, lớp gương kính vạn hoa, hội trường 132 chỗ: ví dụ Universe House.
+- Đồ cho không gian đa năng: bida, bóng bàn, máy chơi game, bàn workshop, ghế hội trường.
+- Hai bộ nhận diện mẫu để tham khảo cách làm: Universe House và Mắt Gió - The Window (logo SVG, biểu tượng, hoa văn, sổ tay PDF).
 - Cảnh quan, cổng trường, bảng LED, sân thể thao, nội thất phòng học, văn phòng, thư viện, cà phê, phòng lưu trú, vệ sinh.
 - Mười một cảnh cho năm nhóm ngành: bất động sản, công nghiệp, xây dựng, cầu đường, tài chính - ngân hàng. Thêm bếp nhà hàng.
 - Soát mặt bằng DXF: đồ chồng nhau, cửa vướng, lối hẹp, thiết bị nằm ngoài chụp hút.
@@ -50,7 +54,7 @@ ISA Kiến Trúc is a free skill for Claude and Gemini. It turns plot data into 
 
 Tên mục có thể đổi theo phiên bản ứng dụng. Muốn chạy đủ, kể cả 3D, thì dùng Claude Code hoặc Gemini CLI trên máy có Python và Blender. Bản web có thể chỉ tư vấn, lập số liệu và bảng kiểm.
 
-Có hai tệp: bản đủ (khoảng 138 MB) và bản gọn (khoảng 21 MB). Trang web báo tệp quá lớn thì tải bản gọn; bản này không kèm người và xe quanh công trình tiêu biểu, chỉ có trời trưa và trời hoàng hôn, các phần khác vẫn chạy.
+Có hai tệp: bản đủ (khoảng 166 MB) và bản gọn (khoảng 27 MB). Trang web báo tệp quá lớn thì tải bản gọn; bản này không kèm người và xe quanh công trình tiêu biểu, chỉ có trời trưa và trời hoàng hôn, không kèm hai sổ tay nhận diện PDF, các phần khác vẫn chạy.
 
 ## Kiểm sau khi cài
 ```
@@ -61,6 +65,8 @@ Ra "KẾT LUẬN: GÓI CHẠY TỐT" là dùng được. Làm 3D thì cài `requ
 
 ## Câu lệnh để thử
 - "Soát giúp mặt bằng DXF này, chỗ nào vướng thì đánh số cho tôi."
+- "Dựng mặt bằng 3D từng tầng theo bố trí này, xong ghép thành một tấm."
+- "Dựng tầng vui chơi có hai bàn bida, bóng bàn và máy chơi game."
 - "Tự soát PCCC tòa nhà này và vẽ sơ đồ thoát nạn từng tầng." (kết quả để chuẩn bị, không thay thẩm định)
 - "Vẽ M&E sơ bộ cho văn phòng 5 tầng này, tách riêng gói PCCC." (kỹ sư M&E phải kiểm và ký)
 - "Lập bảng theo dõi hồ sơ nghiệm thu, hoàn công cho công trình của tôi."
@@ -76,10 +82,19 @@ Ra "KẾT LUẬN: GÓI CHẠY TỐT" là dùng được. Làm 3D thì cài `requ
 ## Lưu ý
 Kết quả là hồ sơ sơ bộ để duyệt phương án. Tiết diện cột, dầm, cầu trong cảnh mẫu là kích thước minh họa, chưa tính kết cấu. Hồ sơ nộp cơ quan nhà nước phải do đơn vị đủ điều kiện hành nghề lập và ký. Kiểm lại hiệu lực văn bản pháp luật tại ngày sử dụng.
 
-## Mắt Gió: văn phòng 9 tầng thử thách mô hình
+## Universe House: bốn khối 5, 6, 7, 8 mặt ghép vào nhau
+![Universe House](anh_mau/universe-house.jpg)
+
+![Mặt bằng 3D tám tầng Universe House](anh_mau/universe-house-mat-bang.jpg)
+
+*Nhà đa năng 8 tầng, lô đất và chỉ tiêu giả định. Ảnh dựng bằng Blender. Mã chạy được: `vi_du/universe-house/`, bộ nhận diện: [sổ tay PDF](thuong_hieu/universe-house/bo-nhan-dien.pdf). Không liên quan tới nhãn hiệu RUBIK'S.*
+
+## Mắt Gió - The Window: văn phòng 9 tầng hình tự do
 ![Mắt Gió](anh_mau/mat-gio.jpg)
 
-*Lô đất và chỉ tiêu quy hoạch là giả định. Ảnh dựng bằng Blender. Số liệu mẫu nằm trong `vi_du/du_lieu_mau/`, quy trình trong `references/khoi-tu-do.md`.*
+![Mặt bằng 3D chín tầng Mắt Gió](anh_mau/mat-gio-mat-bang.jpg)
+
+*Lô đất và chỉ tiêu quy hoạch là giả định. Ảnh dựng bằng Blender. Mã chạy được: `vi_du/mat-gio/`, số liệu PCCC và M&E: `vi_du/du_lieu_mau/`, quy trình: `references/khoi-tu-do.md`, bộ nhận diện: [sổ tay PDF](thuong_hieu/mat-gio-the-window/bo-nhan-dien.pdf).*
 
 ## Hãng bay giả định
 ISA Airlines, AndrewH Airways và FastMarcom Air là ba hãng **giả định**, dùng để minh họa cảnh sân bay. Chưa tra trùng nhãn hiệu. Ảnh phi hành đoàn trong bảng nhận diện do AI tạo, không theo người thật nào. Bảng đầy đủ nằm trong thư mục `thuong_hieu/`.

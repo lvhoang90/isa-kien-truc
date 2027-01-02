@@ -1,0 +1,6 @@
+UNIVERSE HOUSE - BỘ NHẬN DIỆN (công trình mẫu, giả định)
+Tác giả: Lương Việt Hoàng, Viện ISA. Dấu hiệu, biểu tượng, họa tiết: giấy phép CC BY 4.0, dùng lại nhớ ghi nguồn.
+Chữ trong logo lấy từ Be Vietnam Pro (giấy phép OFL).
+Chưa tra cứu nhãn hiệu. Trước khi dùng cho dự án thật, cần tra cả tên và hình.
+Công trình không liên quan tới nhãn hiệu RUBIK'S của Spin Master Toys UK Limited và không được công ty đó bảo trợ.
+Sinh lại hình: cd ma ; python bo.py (ra thư mục ra/, cần fonttools, shapely, numpy)
