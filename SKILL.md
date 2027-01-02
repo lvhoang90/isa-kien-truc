@@ -1,10 +1,10 @@
 ---
 name: isa-kien-truc
-description: Vẽ hồ sơ xin phép, soát mặt bằng DXF, tự soát PCCC, sơ đồ thoát nạn, hoàn công, bản vẽ cơ điện M&E sơ bộ, dựng 3D Blender, khối lượng, IFC. Dùng cho kiến trúc, nội thất, bếp, bất động sản, xây dựng, nhà xưởng, cầu đường, ngân hàng ở Việt Nam.
+description: Vẽ hồ sơ xin phép, tự soát mặt bằng nhà phố, soát DXF, tự soát PCCC, sơ đồ thoát nạn, hoàn công, bản vẽ cơ điện M&E sơ bộ, dựng 3D Blender, khối lượng, IFC. Dùng cho kiến trúc, nội thất, bếp, bất động sản, xây dựng, nhà xưởng, cầu đường, ngân hàng ở Việt Nam.
 license: CC-BY-4.0, xem LICENSE.txt
 metadata:
   author: Lương Việt Hoàng, Viện ISA
-  version: "4.3"
+  version: "4.4"
 ---
 
 # ISA Kiến Trúc: từ số liệu đến bản vẽ và phối cảnh
@@ -26,6 +26,7 @@ Mọi ảnh kiến trúc, công trình phải có cảm xúc, chất riêng, "c�
 | Tự soát một phần yêu cầu PCCC, sơ đồ thoát nạn, danh mục hồ sơ nghiệm thu và hoàn công (không thay thẩm định) | `references/pccc-hoan-cong.md`, `scripts/pccc.py`, `scripts/thoat_nan.py`, `scripts/ho_so_hoan_cong.py` |
 | Bản vẽ cơ điện (M&E) mức thiết kế cơ sở cho văn phòng: điện, chiếu sáng, chống sét, điều hòa, cấp thoát nước, báo cháy, chữa cháy, điện nhẹ, BMS, ranh giới gói thầu, liên động | `references/co-dien.md`, `scripts/me_ve.py` |
 | Khổ giấy, khung tên, người ký, khổ chữ, tỷ lệ, bảng biểu, trang in theo quy định hiện hành | `references/quy-cach-ban-ve.md` |
+| Nhà phố, nhà ở: bố trí tầng, soát thang, lối đi, cửa, phòng | `references/nha-pho.md`, `scripts/soat_nha.py`, mục "Nhà ở: soát trước khi vẽ" |
 | Soát mặt bằng CAD: đồ chồng nhau, cửa vướng, lối hẹp, ngoài vùng chụp hút | `scripts/soat_dxf.py`, mục "Soát mặt bằng" |
 | Mặt bằng màu, phối cảnh ban ngày nhà thấp tầng | `scripts/mat_bang_mau.py`, `scripts/phoi_canh.py`, `scripts/hau_ky.py` |
 | Sân vườn, cổng, bảng tên, nội thất từng phòng, có người trong ảnh | `references/dung-canh-3d.md`, `scripts_3d/`, `nguoi3d/` |
@@ -45,6 +46,7 @@ python kiem_goi.py             -> "KẾT LUẬN: GÓI CHẠY TỐT" (thêm --3d 
 
 cd scripts
 python vi_du.py ra ; python kiem_tra.py ra     -> "KẾT LUẬN: SẠCH"
+python soat_nha.py --mau nha   -> căn đúng 0 lỗi, căn cài lỗi 5 lỗi
 python mo_hinh.py              -> "MÔ HÌNH SẠCH"
 python mat_bang_mau.py mau     -> mau/mat-bang-mau.pdf, .png
 python phoi_canh.py mau truoc 8 640    (dùng Blender: blender -b -P phoi_canh.py -- mau truoc 8 640)
@@ -72,6 +74,16 @@ Trợ lý trên web hoặc điện thoại có thể không cài được thư v
 6. **Kiểm mắt:** mở ảnh từng tờ ở cỡ đầy đủ. Máy không bắt được cửa mở sai chiều, thang sai hướng, hình lệch giữa các tờ.
 7. **Lập bảng kiểm** từng quy định: bản vẽ bao nhiêu, yêu cầu bao nhiêu, căn cứ, đạt / chưa đạt / chưa đủ dữ liệu. Ghi cả chỗ chưa đạt.
 8. **Thuyết minh:** thông số, căn cứ kèm link, vì sao chưa nộp được, chỗ khác phương án trước, việc cần người quyết, việc phải do đơn vị có chứng chỉ làm.
+
+## Nhà ở: soát trước khi vẽ
+Bắt buộc với mọi mặt bằng nhà ở do trợ lý tự bố trí. Đọc `references/nha-pho.md`, khai số liệu, chạy:
+```
+python soat_nha.py nha.json ra            # mẫu để chép: python soat_nha.py --mau ra
+```
+- Còn dòng LỖI thì sửa mặt bằng rồi soát lại, chưa vẽ đẹp, chưa dựng 3D.
+- Dòng NÊN XEM: trả lời từng dòng, sửa hoặc nói rõ vì sao giữ.
+- Gửi phiếu PNG kèm phương án. Nói rõ các mức là tham khảo và máy không soát kết cấu, PCCC, quy định xây dựng.
+- Nếu không chạy được mã: tự đi bộ trong đầu từ cửa chính lên từng phòng của từng tầng, viết ra đường đi, và nói là chưa chạy máy soát.
 
 ## Soát mặt bằng
 ```

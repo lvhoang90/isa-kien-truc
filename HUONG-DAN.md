@@ -1,6 +1,6 @@
 # ISA Kiến Trúc: từ số liệu đến bản vẽ và phối cảnh
 
-Bộ kỹ năng cho trợ lý AI, phiên bản 4.3.
+Bộ kỹ năng cho trợ lý AI, phiên bản 4.4.
 
 ![Chín trong 30 công trình tiêu biểu Việt Nam](anh_mau/cong-trinh-viet-nam.jpg)
 
@@ -23,6 +23,7 @@ Bộ kỹ năng cho trợ lý AI, phiên bản 4.3.
 - Hai bộ nhận diện mẫu để tham khảo cách làm: Universe House và Mắt Gió - The Window (logo SVG, biểu tượng, hoa văn, sổ tay PDF).
 - Cảnh quan, cổng trường, bảng LED, sân thể thao, nội thất phòng học, văn phòng, thư viện, cà phê, phòng lưu trú, vệ sinh.
 - Mười một cảnh cho năm nhóm ngành: bất động sản, công nghiệp, xây dựng, cầu đường, tài chính - ngân hàng. Thêm bếp nhà hàng.
+- Tự soát mặt bằng nhà phố trước khi vẽ: thang có lối ra, không đi xuyên phòng ngủ, phòng nào cũng vào được, cửa không vướng nhau.
 - Soát mặt bằng DXF: đồ chồng nhau, cửa vướng, lối hẹp, thiết bị nằm ngoài chụp hút.
 - Tự soát một số yêu cầu PCCC, vẽ sơ đồ thoát nạn từng tầng, đặt khung dấu bản vẽ hoàn công, lập bảng theo dõi 59 mục hồ sơ. Phần này giúp chuẩn bị, không thay thẩm định, nghiệm thu và chữ ký của đơn vị đủ điều kiện.
 - Vẽ bản vẽ cơ điện (M&E) mức thiết kế cơ sở cho nhà văn phòng: điện, chiếu sáng, điều hòa, cấp thoát nước, báo cháy, chữa cháy, mạng, camera, BMS; có bảng tính Excel và bảng ranh giới khi tách gói PCCC. Kỹ sư M&E phải kiểm và ký.
