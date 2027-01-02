@@ -1,6 +1,6 @@
 # ISA Kiến Trúc: từ số liệu đến bản vẽ và phối cảnh
 
-Bộ kỹ năng cho trợ lý AI, phiên bản 4.4.
+Bộ kỹ năng cho trợ lý AI, phiên bản 4.4.1.
 
 ![Chín trong 30 công trình tiêu biểu Việt Nam](anh_mau/cong-trinh-viet-nam.jpg)
 

@@ -47,9 +47,9 @@ Cách nhanh nhất: chép `ra/nha-pho-mau.json` rồi thay số.
 | Nhóm | Nội dung |
 |---|---|
 | Thang | nằm trọn trong nhà, không đâm tường, không lấn ranh đất; chân và đầu thang có khoảng đứng, không đâm vách, không nằm trong phòng ngủ; đi tới được; bậc cao, mặt bậc, bề rộng; không đụng đầu; các vế nối liền |
-| Đường đi | phòng nào cũng vào được từ cửa chính; không đi xuyên phòng ngủ hay vệ sinh (vệ sinh, thay đồ, ban công riêng của phòng ngủ thì được); chỗ hẹp |
+| Đường đi | phòng nào cũng vào được từ cửa chính; không đi xuyên phòng ngủ hay vệ sinh (vệ sinh, thay đồ, ban công riêng của phòng ngủ thì được); chỗ hẹp; trong phòng ngủ, khách, bếp, sinh hoạt, làm việc, thờ có nhiều cửa: từ cửa này sang cửa kia không bị đồ, tường hay thang thắt lại (khe dưới 500 mm là LỖI, từ 500 tới dưới 700 là NÊN XEM) |
 | Cửa | cánh đập nhau, trúng đồ, trúng thang, trúng ô thang, vướng tường; cửa hẹp; cửa mở ra khoảng không; cửa đi, cửa sổ mở sang nhà bên |
-| Phòng | chồng nhau, ra ngoài sàn, sàn vượt ranh đất, phòng ngủ nhỏ, phòng ngủ thiếu tường ngăn, phòng không có ánh sáng trời |
+| Phòng | chồng nhau, ra ngoài sàn, sàn vượt ranh đất, phòng ngủ nhỏ, phòng ngủ thiếu tường ngăn, phòng không có ánh sáng trời (ô kính thông sang phòng khác, như bếp, không tính là cửa sổ); cửa lấy sáng nằm hết dưới sàn tầng trên (đi thẳng ra 2,5 m mà không có chỗ nào hở trời từ 400 mm; phòng thông mép từ 2 m với phòng đủ sáng thì không báo; cạnh khai trong `giap` coi như có nhà bên; sân sau bị che hết tới ranh cũng tính là kín) |
 | Giữa các tầng | vệ sinh nằm trên bếp, phòng thờ, phòng ngủ; sàn vươn xa |
 
 Mức mặc định, đổi được bằng tham số: lối đi 700, khoảng đầu 2000, bậc cao tối đa 190, mặt bậc 240, vế thang và chiếu nghỉ 800, cửa phòng 750, cửa vệ sinh 650 mm, phòng ngủ 9 m². **Đây là mức tham khảo để soát ý tưởng, chưa đối chiếu tiêu chuẩn, không được trích như quy định.** Hồ sơ thật phải lấy số từ quy chuẩn còn hiệu lực.

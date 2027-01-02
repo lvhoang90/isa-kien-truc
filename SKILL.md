@@ -4,7 +4,7 @@ description: Vẽ hồ sơ xin phép, tự soát mặt bằng nhà phố, soát 
 license: CC-BY-4.0, xem LICENSE.txt
 metadata:
   author: Lương Việt Hoàng, Viện ISA
-  version: "4.4"
+  version: "4.4.1"
 ---
 
 # ISA Kiến Trúc: từ số liệu đến bản vẽ và phối cảnh

@@ -159,6 +159,38 @@ def soat(d, M=MUC):
                 ra = lambda q: any(x is p for x in q.hai) and any(x == 'NGOAI' or isinstance(x, dict) and x['loai'] in NGOAI for x in q.hai); ho = any(q['loai'] in NGOAI and q is not p and p['h'].buffer(5).intersection(q['h']).area > 5 * 600 for q in P)
                 thoang = any(q is not p and q['loai'] not in RIENG + NGOAI and p['h'].buffer(5).intersection(q['h']).area > 5 * 900 and any(ra2(q, c) for c in t.cua) for q in P)
                 if not any(ra(q) for q in t.cua) and not ho and not thoang: bao('XEM', 'toi', t, tam(p['h']), f"{p['ten']} không có cửa sổ hay cửa ra ngoài trời, giếng trời")
+    # ---- cửa sổ mở ra khoảng bị tầng trên che kín
+    for t, tr in zip(T, T[1:]):
+        nap = tr.san.difference(unary_union([p['h'] for p in tr.phong if p['loai'] in ('gieng', 'ban_cong')] + [tr.thong])); L0 = d['lo']
+        la_ngoai = lambda x: x == 'NGOAI' or isinstance(x, dict) and x['loai'] in NGOAI
+        ke = lambda p, q, w: q is not p and p['h'].buffer(5).intersection(q['h']).area > 5 * w
+        def thay_troi(x0, y0, dx, dy):      # đi thẳng ra ngoài: True gặp chỗ hở trời, False bị sàn trên che, None chỉ gặp nhà bên
+            n = 0; che = False
+            for e in range(0, 2501, 50):
+                x, y = x0 + e * dx, y0 + e * dy; o = t.o_dau(x, y)
+                if isinstance(o, dict) and not la_ngoai(o) or any((c in giap or c == 'y1' and y0 <= L0[3]) and v for c, v in zip(('x0', 'y0', 'x1', 'y1'), (x < L0[0], y < L0[1], x > L0[2], y > L0[3]))): break      # gặp phòng khác hoặc nhà bên; sân sau bị che hết tới ranh cũng vậy
+                if nap.covers(Point(x, y)): che = True
+                else: n += 1
+                if n * 50 >= 400: return True      # khe hở hẹp hơn 400 mm không tính là thấy trời
+            return False if che else None
+        def sang(p):      # None: không xét; True: có chỗ thấy trời; False: có cửa nhưng đều bị che
+            A = []
+            for q in t.cua:
+                for k, x in enumerate(q.hai):
+                    if any(y is p for y in q.hai) and x is not p and la_ngoai(x):
+                        for f in (.25, .5, .75): m = q.a + f * (q.b - q.a); A.append(thay_troi(*((m, q.diem[k].y, 0, 2 * k - 1) if q.huong == 'h' else (q.diem[k].x, m, 2 * k - 1, 0))))
+            for q in t.phong:      # mở thẳng ra sân, ban công, không có tường
+                if q['loai'] in NGOAI and ke(p, q, 600):
+                    A.append(p['h'].buffer(2500).intersection(q['h']).difference(nap).area > 5e5); g = p['h'].buffer(5, join_style=2).intersection(q['h'])
+                    for w in getattr(g, 'geoms', [g]):
+                        a, b, c, e = w.bounds; ngang = c - a > e - b
+                        for f in (.25, .5, .75):
+                            x, y = (a + f * (c - a), (b + e) / 2) if ngang else ((a + c) / 2, b + f * (e - b))
+                            for h in (-1, 1):
+                                if t.o_dau(x + (0 if ngang else 50 * h), y + (50 * h if ngang else 0)) is q: A.append(thay_troi(x + (0 if ngang else 50 * h), y + (50 * h if ngang else 0), 0 if ngang else h, h if ngang else 0))
+            return True if True in A else False if False in A else None
+        for p in t.phong:
+            if p['loai'] in CAN_SANG and sang(p) is False and not any(sang(q) for q in t.phong if q['loai'] not in RIENG + NGOAI and ke(p, q, 2000)): bao('XEM', 'bi_che', t, tam(p['h']), f"Mọi cửa lấy sáng của {p['ten']} đều nằm dưới sàn {tr.ten}: sáng và gió sẽ yếu")
     # ---- thang
     for t in T:
         if t.i < len(T) - 1 and not t.thang: bao('LOI', 'thieu_thang', t, tam(t.san), f'Không có thang lên {T[t.i + 1].ten}'); continue
@@ -234,6 +266,24 @@ def soat(d, M=MUC):
                 if p['loai'] in PHU and any(cham(toi([q for q in RI if q is not p and q is not n and not (q['loai'] == 'thay_do' and n['loai'] == 'ngu')], k), p['h']) for n in RI if n['loai'] in ('ngu', 'thay_do')): continue      # phòng phụ của một phòng ngủ
                 qua = [q['ten'] for q in RI if q is not p and not cham(toi([q], k), p['h'])]
                 bao('LOI', 'xuyen_phong', t, c, f"Muốn vào {p['ten']} phải đi xuyên {' và '.join(qua) or 'phòng riêng'}")
+        # ---- trong một phòng, từ cửa này sang cửa kia có chỗ nào thắt dưới mức lối đi không
+        for p in t.phong:
+            if p['loai'] not in ('ngu', 'khach', 'bep', 'sinh_hoat', 'lam_viec', 'tho'): continue
+            C = [q for q in t.cua if q.loai != 'S' and any(x is p for x in q.hai)]
+            if len(C) < 2: continue
+            nen = unary_union([p['h']] + [q['h'] for q in t.phong if q is not p and (q['loai'] not in RIENG or p['loai'] == 'ngu' and q['loai'] == 'thay_do') and p['h'].buffer(5).intersection(q['h']).area > 5 * 600] + [q.o for q in C])
+            tuong = nen.difference(unary_union(([unary_union([box(*v['r']) for v in t.thang]).difference(t.gam2)] if t.thang else []) + ([t.ho] if t.i else [])))
+            def khe(v, a, b):      # bề rộng lớn nhất còn đi được từ cửa a sang cửa b, chia đôi dần tới 5 mm
+                def qua(w): g = v.buffer(-w / 2 + 1); return any(all(k.buffer(w / 2).distance(q.o) < 45 for q in (a, b)) for k in getattr(g, 'geoms', [g]) if not k.is_empty)      # người rộng w phải chạm được vào ô cửa
+                if qua(M['loi_di']): return M['loi_di']
+                lo, hi = 0, M['loi_di']
+                while hi - lo > 5: m = (lo + hi) / 2; lo, hi = (m, hi) if qua(m) else (lo, m)
+                return lo
+            ten = lambda q: ten_cua(q).lower() + (f' (x {(q.a + q.b) / 2 if q.huong == "h" else q.c:.0f}, y {q.c if q.huong == "h" else (q.a + q.b) / 2:.0f})' if sum(ten_cua(x) == ten_cua(q) for x in C) > 1 else '')
+            for q in C[1:]:
+                w = khe(tuong.difference(unary_union([o for _, o, _ in t.do])), C[0], q)
+                if w < M['loi_di']:
+                    do = khe(tuong, C[0], q) >= w + 20; bao('LOI' if w < 500 else 'XEM', 'phong_cat', t, tam(q.o), f"{p['ten']}: từ {ten(C[0])} sang {ten(q)} " + ('bị đồ đạc chặn' if do else 'bị tường hoặc thang thắt lại') + (f', khe chỉ còn khoảng {min(round(w / 10) * 10, 490 if w < 500 else 9999):g} mm' if w > 50 else ', không còn lối đi'))
         if t.thang and getattr(t, 'cut', None) is not False:
             v = vung_cho(t.thang[0]['r'], t.thang[0]['len'], 500, False)
             if not cham(tat, v): bao('LOI', 'thang_khong_toi', t, tam(v), 'Không đi tới được chân thang')
@@ -353,7 +403,7 @@ def thu():
     def dau(d): t = d['tang'][0]; t['thang'] = [dict(r=[1660, 8100, 2610, 9050], len='+y', quat=3)] + t['thang']
     V = [('thang_tuong', dat(0, 'phong', 2, r=[[200, 8000, 2600, 10200], [2800, 8000, 4800, 10200]])), ('thang_ngu', dat(0, 'phong', 3, r=[1400, 9700, 3400, 12100])), ('thang_ra_ngoai', dat(0, 'thang', 1, r=[3740, 8100, 5600, 10150])), ('tach_doi', lambda d: (d['tang'][0]['phong'][1].update(r=[200, 3200, 4800, 7900]), d['tang'][0]['cua'].append(dict(huong='h', c=20000, a=1000, b=2000, loai='T')))),
          ('cua_giap', them(0, 'cua', dict(huong='v', c=100, a=12600, b=13500, loai='D1', mo=1))), ('cua_ra_khong', them(1, 'cua', dict(huong='h', c=17900, a=3700, b=4550, loai='D1', mo=-1))), ('cua_ra_khong', dat(1, 'cua', 3, loai='D1', mo=-1)), ('cua_thang', lambda d: (d['tang'][1]['phong'].insert(0, dict(ten='Kho', loai='kho', r=[200, 8000, 700, 9000])), d['tang'][1]['cua'].append(dict(huong='v', c=1000, a=8200, b=9100, loai='D1', mo=1)))),
-         ('nghi_hep', dat(0, 'thang', 1, r=[3740, 8100, 4100, 10150])), ('quen_tuong', dat(1, 'phong', 1, r=[200, 3200, 4800, 8000])), ('o_thang_ngu', dat(1, 'phong', 2, loai='ngu')), ('bac_thap', tang(0, cao=2500)), ('khong_wc', lambda d: [p.update(loai='kho') for t in d['tang'] for p in t['phong'] if p['loai'] == 'wc']), ('quat', dau), ('quat', lambda d: d['tang'][0]['thang'][1].update(quat=3)), ('ngoai_san', dat(0, 'phong', 6, r=[0, 18000, 5000, 20500])), ('chong', dat(1, 'phong', 1, r=[200, 3200, 4800, 8400])), ('nho', dat(1, 'phong', 1, r=[200, 6200, 4800, 7900])), ('cua_lech', dat(1, 'cua', 1, c=7000)), ('cua_so_giap', them(1, 'cua', dict(huong='v', c=4900, a=13000, b=14000, loai='S'))),
+         ('nghi_hep', dat(0, 'thang', 1, r=[3740, 8100, 4100, 10150])), ('quen_tuong', dat(1, 'phong', 1, r=[200, 3200, 4800, 8000])), ('o_thang_ngu', dat(1, 'phong', 2, loai='ngu')), ('phong_cat', lambda d: d['tang'][0]['do'][2].update(r=[1100, 14500, 4600, 15200])), ('bi_che', lambda d: (d['tang'][1]['san'].__setitem__(3, 20000), d['tang'][0]['cua'].pop(4))), ('bac_thap', tang(0, cao=2500)), ('khong_wc', lambda d: [p.update(loai='kho') for t in d['tang'] for p in t['phong'] if p['loai'] == 'wc']), ('quat', dau), ('quat', lambda d: d['tang'][0]['thang'][1].update(quat=3)), ('ngoai_san', dat(0, 'phong', 6, r=[0, 18000, 5000, 20500])), ('chong', dat(1, 'phong', 1, r=[200, 3200, 4800, 8400])), ('nho', dat(1, 'phong', 1, r=[200, 6200, 4800, 7900])), ('cua_lech', dat(1, 'cua', 1, c=7000)), ('cua_so_giap', them(1, 'cua', dict(huong='v', c=4900, a=13000, b=14000, loai='S'))),
          ('cua_hep', dat(1, 'cua', 1, b=950)), ('cua_do', dat(1, 'do', 1, r=[200, 6900, 800, 7900])), ('cua_thang', dat(0, 'cua', 2, loai='D1', c=10250, huong='h', a=1500, b=2300, mo=-1)), ('cua_cua', lambda d: (d['tang'][1]['cua'][4].update(mo=-1), d['tang'][1]['cua'][2].update(mo=-1))), ('cua_tuong', lambda d: (d['tang'][1]['phong'][2].update(r=[[200, 8000, 4800, 10200], [900, 10200, 1300, 12100]]), d['tang'][1]['cua'][2].update(mo=-1))),
          ('do_tuong', dat(1, 'do', 1, r=[100, 4300, 800, 6300])), ('do_thang', them(0, 'do', dict(ten='Tủ giày', r=[1500, 8200, 2300, 8800]))), ('toi', xoa(1, 'cua', 5)), ('thieu_thang', lambda d: d['tang'][1].pop('thang')), ('thang_du', tang(2, cao=3300, thang=mau_dung()['tang'][0]['thang'])), ('bac_cao', tang(0, cao=3900)),
          ('bac_rong', dat(0, 'thang', 0, r=[1400, 9200, 3740, 10150], bac=12)), ('thang_hep', dat(0, 'thang', 0, r=[1400, 9450, 3740, 10150])), ('thang_dut', dat(0, 'thang', 1, r=[3900, 8100, 4800, 10150])), ('dung_dau', tang(1, thong_tang=[[1400, 9200, 3740, 10150], [1660, 8100, 3740, 9050]])),

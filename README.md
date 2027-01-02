@@ -1,4 +1,4 @@
-# ISA Kiến Trúc 4.4
+# ISA Kiến Trúc 4.4.1
 
 **Bộ kỹ năng miễn phí cho Claude và Gemini:** từ số liệu lô đất đến bản vẽ A1, mặt bằng màu, phối cảnh 3D, bảng khối lượng và IFC; tự soát một phần yêu cầu PCCC, vẽ sơ đồ thoát nạn, vẽ cơ điện (M&E) sơ bộ cho văn phòng. Có sẵn 30 công trình tiêu biểu Việt Nam.
 
@@ -11,7 +11,7 @@ Tác giả: **Lương Việt Hoàng, Viện ISA**. Giấy phép [CC BY 4.0](LICE
 ## Tải về
 | Bản | Cách tải | Dùng khi |
 |---|---|---|
-| **Bản gọn** (27 MB) | [tai-ve/isa-kien-truc_v4.4_ban-gon.zip](tai-ve/isa-kien-truc_v4.4_ban-gon.zip), bấm nút tải ở góc phải | Cài trên Claude hoặc Gemini bản web |
+| **Bản gọn** (27 MB) | [tai-ve/isa-kien-truc_v4.4.1_ban-gon.zip](tai-ve/isa-kien-truc_v4.4.1_ban-gon.zip), bấm nút tải ở góc phải | Cài trên Claude hoặc Gemini bản web |
 | **Bản đủ** | Nút xanh **Code**, chọn **Download ZIP** | Dựng 3D có đủ 52 nhân vật và sáu kiểu trời |
 
 Bản đủ giải nén ra thư mục `isa-kien-truc-main`; đổi tên thành `isa-kien-truc` trước khi cài.

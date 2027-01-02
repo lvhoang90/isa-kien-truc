@@ -26,3 +26,13 @@ Cảm xúc đến từ ánh sáng, thời khắc, con người, góc nhìn. Khô
 - Nghe được, ngửi được, thấy được cái nóng hay cái ẩm của nơi ấy?
 - Bỏ công trình này thay công trình khác thì ảnh có hỏng không? Hỏng mới là có chất riêng.
 - Người đã từng tới đó có thấy "đúng rồi" không?
+
+## Khi giao cả bộ ảnh của một căn nhà (soát bằng mắt, máy chưa làm thay)
+Xếp mọi ảnh lên một tờ rồi trả lời từng dòng:
+- **Trong và ngoài khớp nhau:** cùng một cửa chính, cửa sổ, lan can thì hình dạng, chia ô và màu phải giống nhau ở cả hai phía. Cố ý làm hai màu thì ghi chú.
+- **Mỗi phòng một chủ:** tranh, chăn, đèn, màu nhấn không lặp lại ở mọi phòng. Nhìn ảnh phải đoán được ai ở: ông bà, bố mẹ hay con.
+- **Có người hoặc dấu vết sinh hoạt** ở các phòng chính, và cảnh thật ngoài cửa sổ thay cho nền mờ.
+- **Độ sáng đều tay:** đặt cạnh nhau không có ảnh nào tối hẳn; mặt đèn không cháy trắng.
+- **Vật lơ lửng, mảng màu lạ:** phóng to bốn góc, chân tường, đỉnh vòm, chậu cây.
+- **Dùng được thật:** cổng có bậc thì có dốc dắt xe; đoạn thang xoay có lan can; khe giữa giường và tủ đủ đi.
+- **Đủ số thứ tự,** không thiếu ảnh.
